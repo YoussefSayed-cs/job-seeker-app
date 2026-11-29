@@ -38,3 +38,70 @@ mobileNavigation?.querySelectorAll('a').forEach((link) => {
         menuButton?.setAttribute('aria-label', 'Open navigation');
     });
 });
+
+const navigationLinks = [...document.querySelectorAll('[data-nav-link]')];
+const navigationSections = navigationLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+function setActiveNavigation(id) {
+    navigationLinks.forEach((link) => {
+        const isActive = link.getAttribute('href') === `#${id}`;
+        link.classList.toggle('is-active', isActive);
+
+        if (isActive) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+    });
+}
+
+navigationLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+        const targetId = link.getAttribute('href')?.slice(1);
+        if (targetId) setActiveNavigation(targetId);
+
+        link.classList.remove('is-clicking');
+        requestAnimationFrame(() => link.classList.add('is-clicking'));
+        window.setTimeout(() => link.classList.remove('is-clicking'), 450);
+    });
+});
+
+if (window.location.hash) setActiveNavigation(window.location.hash.slice(1));
+window.addEventListener('hashchange', () => setActiveNavigation(window.location.hash.slice(1)));
+
+if (navigationSections.length && 'IntersectionObserver' in window) {
+    const navigationObserver = new IntersectionObserver((entries) => {
+        const visibleSection = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
+
+        if (visibleSection) setActiveNavigation(visibleSection.target.id);
+    }, { threshold: [0.12, 0.35, 0.6], rootMargin: '-20% 0px -58%' });
+
+    navigationSections.forEach((section) => navigationObserver.observe(section));
+}
+
+const revealElements = document.querySelectorAll('[data-reveal]');
+
+if (revealElements.length) {
+    revealElements.forEach((element) => {
+        const delay = Number(element.dataset.revealDelay || 0);
+        element.style.setProperty('--reveal-delay', `${delay}ms`);
+    });
+
+    const revealImmediately = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (revealImmediately || !('IntersectionObserver' in window)) {
+        revealElements.forEach((element) => element.classList.add('is-visible'));
+    } else {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -48px' });
+
+        revealElements.forEach((element) => revealObserver.observe(element));
+    }
+}
