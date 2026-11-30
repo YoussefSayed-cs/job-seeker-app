@@ -25,6 +25,9 @@ Route::middleware('guest')->group(function () {
     Route::post('/account-reactivation', [AccountReactivationController::class, 'store'])
         ->middleware('throttle:5,1')
         ->name('account-reactivation.store');
+
+     Route::view('/company-owner/register', 'livewire.auth.company-register')
+        ->name('company-owner.register');
 });
 
 Route::get('/account-reactivation/{user}/confirm', [AccountReactivationController::class, 'confirm'])
