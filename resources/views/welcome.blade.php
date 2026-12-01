@@ -79,12 +79,11 @@
                         @else
                             <a class="button button-hero button-large" href="{{ route('dashboard') }}">Go to your dashboard <span aria-hidden="true">↗</span></a>
                         @endguest
-                        <a class="hero-text-link" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
+                        <a class="hero-text-link" href="#how-it-works">See how it works <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
                     </div>
                     <div class="hero-proof"><span class="proof-line"></span><p><strong>A career search built around you</strong><br><span>Take the next step on your terms.</span></p></div>
                 </div>
-                <div class="hero-side-note"><span class="hero-note-mark">✳</span><span>Good work<br>starts with a<br>good fit.</span></div>
-                <span class="hero-image-credit">A brighter future is a team effort.</span>
+                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
             </div>
         </section>
 
@@ -103,7 +102,7 @@
         <section class="featured-section" id="opportunities" aria-labelledby="opportunities-title">
             <div class="section-shell">
                 <div class="section-heading featured-heading" data-reveal><div><p class="section-kicker">A glimpse of what’s possible</p><h2 id="opportunities-title">Find work worth moving for.</h2></div><a href="{{ auth()->check() ? route('jobs.search') : (Route::has('login') ? route('login') : '#') }}" class="subtle-link">Explore all opportunities <span aria-hidden="true">↗</span></a></div>
-                <p class="preview-note" data-reveal><span class="preview-dot"></span> Example opportunities · Listings are illustrative previews</p>
+                <p class="preview-note" data-reveal><span class="preview-dot"></span> Example opportunities · Listings are illustrative previews</p>-h
                 <div class="featured-grid">
                     <article class="job-card" data-reveal data-reveal-delay="80"><div class="job-card-top"><span class="company-monogram company-aster">A</span><span class="job-kind">FULL-TIME</span></div><div class="job-company">Aster Studio</div><h3>Product Designer</h3><div class="job-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10.2c0 5-7 10.3-7 10.3S5 15.2 5 10.2a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg>Cairo, Egypt</span><span>Hybrid</span></div><div class="job-card-bottom"><span class="job-salary">EGP 35k–50k <small>/ month</small></span><a href="{{ auth()->check() ? route('jobs.search') : (Route::has('login') ? route('login') : '#') }}" aria-label="Browse opportunities like Product Designer at Aster Studio">View roles <span aria-hidden="true">↗</span></a></div></article>
                     <article class="job-card" data-reveal data-reveal-delay="160"><div class="job-card-top"><span class="company-monogram company-north">N</span><span class="job-kind">FULL-TIME</span></div><div class="job-company">Northstar Digital</div><h3>Frontend Engineer</h3><div class="job-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10.2c0 5-7 10.3-7 10.3S5 15.2 5 10.2a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg>Remote</span><span>Flexible hours</span></div><div class="job-card-bottom"><span class="job-salary">EGP 40k–60k <small>/ month</small></span><a href="{{ auth()->check() ? route('jobs.search') : (Route::has('login') ? route('login') : '#') }}" aria-label="Browse opportunities like Frontend Engineer at Northstar Digital">View roles <span aria-hidden="true">↗</span></a></div></article>

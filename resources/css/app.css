@@ -321,7 +321,7 @@ html[data-theme="dark"] {
 }
 
 .hero-section {
-    --hero-image: url("../images/welcome-team.png");
+    --hero-image: url("/images/welcome-team.png");
     min-height: min(790px, calc(100svh - 76px));
     position: relative;
     overflow: hidden;
@@ -386,7 +386,8 @@ html[data-theme="dark"] {
     background: rgba(255, 255, 255, 0.09);
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 999px;
-    letter-spacing: 0.065em;
+    letter-spacing: -0.035em;
+    word-spacing: 0.04em;
     backdrop-filter: blur(9px);
 }
 .eyebrow-dot {
@@ -438,6 +439,17 @@ html[data-theme="dark"] {
     font-size: 12px;
     font-weight: 700;
     transition: color 0.2s;
+}
+
+.arrow {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 .hero-text-link:hover {
     color: #a7f0d1 !important;
@@ -1382,22 +1394,22 @@ html.js [data-reveal].is-visible {
     }
 }
 
-
 /* =========================================
-   AUTH PAGES – Split layout (Design C)
+   AUTH PAGES – split layout
    Used by: login, register, company-register
 ========================================= */
 
 .registration-page {
-    --navy: #0b1f3f;
-    --navy-soft: #102d63;
-    --teal: #2dd4bf;
-    --teal-soft: #5eead4;
-    --teal-ink: #0f766e;
-    --ink: #0f2347;
-    --muted: #64748b;
-    --line: #dde5ef;
-    --danger: #dc2626;
+    --navy: #0a1a33;
+    --accent: #2dd4bf;
+    --accent-light: #7ae8d8;
+    --brand: #0b7f75;
+    --brand-dark: #09695f;
+    --ink: #0f1b2d;
+    --muted: #5b6b7f;
+    --line: #d5dde7;
+    --field-line: #c3cedb;
+    --danger: #c62828;
 
     min-width: 320px;
     min-height: 100vh;
@@ -1405,6 +1417,8 @@ html.js [data-reveal].is-visible {
     background: #fff;
     color: var(--ink);
     font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -1414,9 +1428,9 @@ html.js [data-reveal].is-visible {
     left: 8px;
     z-index: 50;
     padding: 10px 14px;
-    border-radius: 10px;
+    border-radius: 6px;
     background: #fff;
-    color: var(--navy);
+    color: var(--ink);
     transform: translateY(-160%);
 }
 .registration-skip-link:focus {
@@ -1425,11 +1439,11 @@ html.js [data-reveal].is-visible {
 
 .registration-shell {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
     min-height: 100vh;
 }
 
-/* ---------- Left: branding ---------- */
+/* ---------- Left: photo + copy ---------- */
 
 .registration-branding {
     position: relative;
@@ -1445,144 +1459,116 @@ html.js [data-reveal].is-visible {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 68% center;
+    object-position: 70% center;
 }
 .registration-page--company .registration-branding__art {
-    object-position: 55% center;
+    object-position: 60% center;
 }
+/* Light at the top so the photo reads, dark at the bottom for the text. */
 .registration-branding__veil {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background:
-        radial-gradient(circle at 85% 10%, rgba(45, 212, 191, 0.22), transparent 42%),
-        linear-gradient(
-            160deg,
-            rgba(8, 22, 48, 0.95) 0%,
-            rgba(11, 31, 63, 0.87) 55%,
-            rgba(11, 31, 63, 0.62) 100%
-        );
+    background: linear-gradient(
+        to top,
+        rgba(6, 16, 34, 0.94) 0%,
+        rgba(6, 16, 34, 0.72) 38%,
+        rgba(6, 16, 34, 0.18) 72%,
+        rgba(6, 16, 34, 0.38) 100%
+    );
 }
 .registration-branding__inner {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 40px;
+    gap: 48px;
     min-height: 100vh;
-    padding: 48px clamp(32px, 5vw, 80px);
+    padding: 40px clamp(32px, 5vw, 72px) 56px;
 }
 
 .registration-brand {
     display: inline-flex;
     align-items: center;
-    gap: 11px;
+    gap: 10px;
     width: fit-content;
     color: #fff;
     font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.04em;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     text-decoration: none;
 }
 .registration-brand__mark {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    background: var(--teal);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--accent);
     color: var(--navy);
 }
 .registration-brand__mark svg {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
 }
 
 .registration-branding__copy {
-    max-width: 560px;
+    max-width: 520px;
 }
 .registration-branding__eyebrow {
-    display: inline-block;
-    margin: 0;
-    padding: 9px 14px;
-    border: 1px solid rgba(45, 212, 191, 0.35);
-    border-radius: 999px;
-    background: rgba(45, 212, 191, 0.1);
-    color: var(--teal);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
+    margin: 0 0 14px;
+    color: var(--accent-light);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 .registration-branding__copy h1 {
-    margin: 24px 0 18px;
+    margin: 0 0 16px;
     font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-    font-size: clamp(38px, 4.4vw, 62px);
-    font-weight: 800;
-    letter-spacing: -0.045em;
-    line-height: 1.1;
+    font-size: clamp(32px, 3.4vw, 46px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
 }
 .registration-branding__copy h1 span {
-    color: var(--teal);
+    color: var(--accent-light);
 }
 .registration-branding__description {
-    max-width: 470px;
+    max-width: 44ch;
     margin: 0;
-    color: rgba(255, 255, 255, 0.78);
-    font-size: 15px;
-    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 16px;
+    line-height: 1.65;
 }
 
 .registration-feature-list {
-    display: grid;
-    gap: 16px;
-    margin: 34px 0 0;
+    margin: 32px 0 0;
     padding: 0;
     list-style: none;
+    counter-reset: feature;
 }
 .registration-feature-list li {
     display: flex;
-    align-items: center;
-    gap: 14px;
+    align-items: baseline;
+    gap: 16px;
+    padding: 12px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
     color: rgba(255, 255, 255, 0.92);
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 14.5px;
+    counter-increment: feature;
 }
-.registration-feature-list__icon {
-    display: grid;
+.registration-feature-list li::before {
+    content: counter(feature, decimal-leading-zero);
     flex-shrink: 0;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border: 1px solid rgba(45, 212, 191, 0.32);
-    border-radius: 12px;
-    background: rgba(45, 212, 191, 0.12);
-    color: var(--teal);
-}
-.registration-feature-list__icon svg {
-    width: 19px;
-    height: 19px;
-}
-
-.registration-branding__tagline {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 0;
-    color: rgba(255, 255, 255, 0.65);
+    width: 22px;
+    color: var(--accent-light);
     font-size: 12px;
+    font-variant-numeric: tabular-nums;
     font-weight: 600;
-    letter-spacing: 0.04em;
-}
-.registration-branding__tagline::before {
-    content: "";
-    width: 34px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--teal);
 }
 
-/* Icons: all inline svgs share the same stroke style */
+/* Icons that remain (brand mark, password toggle) */
 .registration-page svg {
     stroke: currentColor;
     stroke-width: 1.7;
@@ -1600,15 +1586,15 @@ html.js [data-reveal].is-visible {
     align-items: center;
     justify-content: center;
     min-height: 100vh;
-    padding: 48px clamp(24px, 5vw, 72px);
+    padding: 48px clamp(24px, 6vw, 80px);
     background: #fff;
 }
 .auth-card {
     width: 100%;
-    max-width: 430px;
+    max-width: 400px;
 }
 .auth-card--wide {
-    max-width: 470px;
+    max-width: 440px;
 }
 .auth-mobile-brand {
     display: none;
@@ -1619,39 +1605,39 @@ html.js [data-reveal].is-visible {
 }
 .auth-kicker {
     display: block;
-    margin-bottom: 12px;
-    color: var(--teal-ink);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.16em;
+    margin-bottom: 10px;
+    color: var(--brand);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 .auth-heading h2 {
     margin: 0 0 8px;
-    color: var(--navy-soft);
+    color: var(--ink);
     font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-    font-size: clamp(26px, 2.6vw, 34px);
-    font-weight: 800;
-    letter-spacing: -0.04em;
+    font-size: clamp(26px, 2.4vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
 }
 .auth-heading p {
     margin: 0;
     color: var(--muted);
-    font-size: 14px;
-    line-height: 1.7;
+    font-size: 14.5px;
+    line-height: 1.6;
 }
 
 .auth-alert {
     margin-bottom: 20px;
-    padding: 12px 14px;
-    border-radius: 12px;
-    font-size: 13px;
-    font-weight: 500;
+    padding: 11px 14px;
+    border-radius: 6px;
+    font-size: 14px;
 }
 .auth-alert--success {
-    border: 1px solid #99f6e4;
-    background: #f0fdfa;
-    color: #0f766e;
+    border: 1px solid #a7d8d2;
+    background: #eef8f6;
+    color: #0a5c54;
 }
 
 .auth-form {
@@ -1663,122 +1649,110 @@ html.js [data-reveal].is-visible {
 
 .registration-field {
     display: grid;
-    gap: 8px;
+    gap: 6px;
 }
 .registration-field__label {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
-    color: #1e3050;
-    font-size: 13px;
-    font-weight: 600;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 500;
 }
 .registration-field__label span {
     color: var(--muted);
-    font-size: 11px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 400;
 }
 .registration-control-wrap {
     position: relative;
     display: flex;
     align-items: center;
 }
-.registration-control-icon {
-    position: absolute;
-    left: 16px;
-    top: 50%;
-    width: 18px;
-    height: 18px;
-    color: #8a99ad;
-    transform: translateY(-50%);
-    pointer-events: none;
-}
-.registration-control-wrap--top .registration-control-icon {
-    top: 17px;
-    transform: none;
-}
 .registration-control {
     width: 100%;
     min-width: 0;
-    height: 50px;
-    padding: 0 16px 0 46px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: #f8fafc;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid var(--field-line);
+    border-radius: 8px;
+    background: #fff;
     color: var(--ink);
     font: inherit;
-    font-size: 14px;
+    font-size: 15px;
     transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease,
-        background-color 0.2s ease;
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
 }
 .registration-control--textarea {
     height: auto;
-    min-height: 110px;
-    padding-top: 14px;
-    padding-bottom: 14px;
+    min-height: 104px;
+    padding-top: 11px;
+    padding-bottom: 11px;
     resize: vertical;
-    line-height: 1.6;
+    line-height: 1.55;
 }
 .registration-control::placeholder {
-    color: #a3b0c2;
+    color: #8a98aa;
 }
 .registration-control:hover {
-    border-color: #c5d2e2;
+    border-color: #9fb0c4;
 }
 .registration-control:focus {
     outline: none;
-    border-color: var(--teal);
-    background: #fff;
-    box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.18);
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(11, 127, 117, 0.16);
 }
 .registration-control[data-password-input] {
-    padding-right: 48px;
+    padding-right: 46px;
 }
 .registration-field.is-invalid .registration-control {
     border-color: var(--danger);
-    background: #fff;
 }
 .registration-field.is-invalid .registration-control:focus {
-    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+    box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.14);
 }
 .registration-field__error {
     margin: 0;
     color: var(--danger);
-    font-size: 12px;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.45;
 }
 
 .registration-password-toggle {
     position: absolute;
-    right: 6px;
+    right: 4px;
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border: 0;
-    border-radius: 10px;
+    border-radius: 6px;
     background: transparent;
-    color: #8a99ad;
+    color: #74849a;
     cursor: pointer;
-    transition: color 0.2s ease, background-color 0.2s ease;
+    transition: color 0.15s ease;
 }
 .registration-password-toggle:hover {
-    background: #eef2f7;
-    color: var(--navy-soft);
+    color: var(--ink);
+}
+.registration-password-toggle:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: -2px;
 }
 .registration-password-toggle svg {
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
 }
 .registration-password-toggle__eye-off {
     display: none;
 }
-.registration-password-toggle[aria-pressed="true"] .registration-password-toggle__eye {
+.registration-password-toggle[aria-pressed="true"]
+    .registration-password-toggle__eye {
     display: none;
 }
-.registration-password-toggle[aria-pressed="true"] .registration-password-toggle__eye-off {
+.registration-password-toggle[aria-pressed="true"]
+    .registration-password-toggle__eye-off {
     display: block;
 }
 
@@ -1793,28 +1767,32 @@ html.js [data-reveal].is-visible {
 .auth-check {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    color: #334155;
-    font-size: 13px;
+    gap: 8px;
+    color: var(--ink);
+    font-size: 14px;
     cursor: pointer;
 }
 .auth-check input {
-    width: 17px;
-    height: 17px;
-    accent-color: var(--teal-ink);
+    width: 16px;
+    height: 16px;
+    accent-color: var(--brand);
     cursor: pointer;
 }
 .auth-link {
-    color: var(--teal-ink);
-    font-size: 13px;
-    font-weight: 700;
+    color: var(--brand);
+    font-size: 14px;
+    font-weight: 600;
     text-decoration: none;
-    transition: color 0.2s ease;
 }
 .auth-link:hover {
-    color: var(--navy-soft);
+    color: var(--brand-dark);
     text-decoration: underline;
     text-underline-offset: 3px;
+}
+.auth-link:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 2px;
 }
 
 /* ---------- Buttons ---------- */
@@ -1823,50 +1801,41 @@ html.js [data-reveal].is-visible {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 8px;
     width: 100%;
-    min-height: 52px;
-    padding: 0 22px;
-    border: 0;
-    border-radius: 14px;
-    background: var(--teal);
-    color: var(--navy);
+    min-height: 46px;
+    padding: 0 20px;
+    border: 1px solid var(--brand);
+    border-radius: 8px;
+    background: var(--brand);
+    color: #fff;
     font: inherit;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 15px;
+    font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 10px 24px rgba(45, 212, 191, 0.3);
     transition:
-        transform 0.2s ease,
-        background-color 0.2s ease,
-        box-shadow 0.2s ease;
-}
-.auth-button svg {
-    width: 18px;
-    height: 18px;
-    stroke-width: 2.2;
+        background-color 0.15s ease,
+        border-color 0.15s ease;
 }
 .auth-button:hover {
-    background: var(--teal-soft);
-    box-shadow: 0 14px 30px rgba(45, 212, 191, 0.38);
-    transform: translateY(-2px);
+    border-color: var(--brand-dark);
+    background: var(--brand-dark);
 }
 .auth-button:active {
-    transform: translateY(0);
+    transform: translateY(1px);
 }
 .auth-button:focus-visible {
-    outline: 3px solid rgba(16, 45, 99, 0.35);
+    outline: 2px solid var(--brand);
     outline-offset: 2px;
 }
 .auth-button--ghost {
+    border-color: var(--field-line);
     background: #fff;
-    border: 1px solid var(--line);
-    color: var(--navy-soft);
-    box-shadow: none;
+    color: var(--ink);
 }
 .auth-button--ghost:hover {
-    background: #f1f5f9;
-    box-shadow: none;
+    border-color: #9fb0c4;
+    background: #f5f8fb;
 }
 .auth-button-row {
     display: grid;
@@ -1875,21 +1844,19 @@ html.js [data-reveal].is-visible {
 }
 
 .auth-switch {
-    margin: 26px 0 0;
+    margin: 24px 0 0;
     color: var(--muted);
-    font-size: 13px;
-    text-align: center;
+    font-size: 14px;
 }
 .auth-switch .auth-link {
     margin-left: 4px;
 }
 .auth-footer-links {
     display: grid;
-    gap: 10px;
-    margin-top: 24px;
+    gap: 8px;
+    margin-top: 22px;
     padding-top: 20px;
-    border-top: 1px solid #edf1f6;
-    text-align: center;
+    border-top: 1px solid #e6ebf1;
 }
 
 /* ---------- Two-step (company) ---------- */
@@ -1897,47 +1864,32 @@ html.js [data-reveal].is-visible {
 .auth-steps {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 12px;
     margin: 0 0 24px;
     padding: 0;
     list-style: none;
 }
 .auth-steps__item {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
+    align-items: baseline;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 3px solid var(--line);
     color: var(--muted);
-    font-size: 12px;
-    font-weight: 600;
-    transition: all 0.25s ease;
+    font-size: 13px;
+    font-weight: 500;
+    transition:
+        border-color 0.2s ease,
+        color 0.2s ease;
 }
 .auth-steps__num {
-    display: grid;
-    flex-shrink: 0;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: #e8eef5;
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
 }
-.auth-steps__item.is-active {
-    border-color: var(--teal);
-    background: #f0fdfa;
-    color: var(--navy-soft);
-}
-.auth-steps__item.is-active .auth-steps__num,
-.auth-steps__item.is-done .auth-steps__num {
-    background: var(--teal);
-    color: var(--navy);
-}
+.auth-steps__item.is-active,
 .auth-steps__item.is-done {
-    color: var(--navy-soft);
+    border-top-color: var(--brand);
+    color: var(--ink);
 }
 
 .auth-steps-form {
@@ -1946,7 +1898,7 @@ html.js [data-reveal].is-visible {
 .auth-step-panel {
     display: grid;
     gap: 18px;
-    animation: auth-fade-in 0.3s ease both;
+    animation: auth-fade-in 0.25s ease both;
 }
 .auth-step-panel[hidden] {
     display: none;
@@ -1965,7 +1917,7 @@ html.js [data-reveal].is-visible {
 @keyframes auth-fade-in {
     from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(6px);
     }
     to {
         opacity: 1;
@@ -1980,7 +1932,7 @@ html.js [data-reveal].is-visible {
         grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
     }
     .registration-branding__inner {
-        padding-inline: 36px;
+        padding-inline: 32px;
     }
 }
 
@@ -1993,27 +1945,23 @@ html.js [data-reveal].is-visible {
     }
     .registration-content {
         align-items: flex-start;
-        padding: 36px 24px 48px;
+        padding: 32px 24px 48px;
     }
     .auth-card,
     .auth-card--wide {
         margin-inline: auto;
-        max-width: 480px;
+        max-width: 460px;
     }
     .auth-mobile-brand {
         display: inline-flex;
-        margin-bottom: 36px;
-        color: var(--navy-soft);
+        margin-bottom: 32px;
+        color: var(--ink);
     }
 }
 
 @media (max-width: 420px) {
     .registration-content {
-        padding: 28px 18px 40px;
-    }
-    .auth-steps__item {
-        padding: 9px 10px;
-        font-size: 11px;
+        padding: 24px 18px 40px;
     }
     .auth-button-row {
         grid-template-columns: 1fr;

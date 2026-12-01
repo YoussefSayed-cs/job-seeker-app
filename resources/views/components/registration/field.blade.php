@@ -3,7 +3,7 @@
     'label',
     'type' => 'text',
     'value' => null,
-    'icon' => 'user',
+    'icon' => null,
     'required' => true,
     'viewable' => false,
     'error' => null,
@@ -23,7 +23,6 @@
         @endunless
     </label>
     <div class="registration-control-wrap">
-        <x-registration.icon :name="$icon" class="registration-control-icon" />
         <input
             {{ $attributes->except('id')->merge(['class' => 'registration-control']) }}
             id="{{ $id }}"

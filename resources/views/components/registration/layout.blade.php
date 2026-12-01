@@ -7,7 +7,6 @@
     'headingTail' => null,
     'description',
     'features',
-    'tagline',
     'asset',
 ])
 
@@ -41,16 +40,12 @@
                             {{ $headingLead }} <span>{{ $headingAccent }}</span>@if(filled($headingTail)) {{ $headingTail }}@endif
                         </h1>
                         <p class="registration-branding__description">{{ $description }}</p>
-                        <ul class="registration-feature-list" aria-label="{{ $pageTitle }} benefits">
+                        <ol class="registration-feature-list" aria-label="{{ $pageTitle }} benefits">
                             @foreach($features as $feature)
-                                <li>
-                                    <span class="registration-feature-list__icon" aria-hidden="true"><x-registration.icon :name="$feature['icon']" /></span>
-                                    <span>{{ $feature['label'] }}</span>
-                                </li>
+                                <li>{{ $feature['label'] }}</li>
                             @endforeach
-                        </ul>
+                        </ol>
                     </div>
-                    <p class="registration-branding__tagline">{{ $tagline }}</p>
                 </div>
             </aside>
 

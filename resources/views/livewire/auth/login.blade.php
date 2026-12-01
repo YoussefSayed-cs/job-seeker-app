@@ -6,11 +6,10 @@
     heading-accent="match your skills."
     description="Sign in to build your professional profile and take the next step in your career."
     :features="[
-        ['icon' => 'search',    'label' => 'Find opportunities that match your skills'],
-        ['icon' => 'clipboard', 'label' => 'Build your professional profile'],
-        ['icon' => 'growth',    'label' => 'Take the next step in your career'],
+        ['label' => 'Find opportunities that match your skills'],
+        ['label' => 'Build your professional profile'],
+        ['label' => 'Take the next step in your career'],
     ]"
-    tagline="Your next chapter starts here"
     asset="images/job-seeker-workspace.png"
 >
     <div class="auth-card">
@@ -33,7 +32,6 @@
                 name="email"
                 label="Email address"
                 type="email"
-                icon="mail"
                 :value="old('email')"
                 :error="$errors->first('email')"
                 placeholder="name@example.com"
@@ -45,7 +43,6 @@
                 name="password"
                 label="Password"
                 type="password"
-                icon="lock"
                 :error="$errors->first('password')"
                 placeholder="Enter your password"
                 autocomplete="current-password"
@@ -65,7 +62,6 @@
 
             <button type="submit" class="auth-button" data-test="login-button">
                 <span>Log in</span>
-                <x-registration.icon name="arrow" />
             </button>
         </form>
 

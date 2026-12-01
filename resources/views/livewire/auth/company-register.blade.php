@@ -14,11 +14,10 @@
     heading-tail="for your team."
     description="Create your company account, publish openings, and review applicants in one place."
     :features="[
-        ['icon' => 'search',    'label' => 'Find the right talent'],
-        ['icon' => 'briefcase', 'label' => 'Publish job opportunities'],
-        ['icon' => 'users',     'label' => 'Connect with qualified candidates'],
+        ['label' => 'Find the right talent'],
+        ['label' => 'Publish job opportunities'],
+        ['label' => 'Connect with qualified candidates'],
     ]"
-    tagline="Hire with confidence"
     asset="images/company-office.png"
 >
     <div class="auth-card auth-card--wide">
@@ -45,50 +44,49 @@
 
             {{-- Step 1: Personal information --}}
             <div class="auth-step-panel" data-step-panel="1">
-                <x-registration.field name="full_name" label="Full name" icon="user"
+                <x-registration.field name="full_name" label="Full name"
                     :value="old('full_name')" :error="$errors->first('full_name')"
                     placeholder="Enter your full name" autocomplete="name" />
 
-                <x-registration.field name="email" label="Email address" type="email" icon="mail"
+                <x-registration.field name="email" label="Email address" type="email"
                     :value="old('email')" :error="$errors->first('email')"
                     placeholder="name@company.com" autocomplete="email" />
 
-                <x-registration.field name="phone" label="Phone number" type="tel" icon="phone"
+                <x-registration.field name="phone" label="Phone number" type="tel"
                     :value="old('phone')" :error="$errors->first('phone')"
                     placeholder="Enter your phone number" autocomplete="tel" />
 
-                <x-registration.field name="password" label="Password" type="password" icon="lock"
+                <x-registration.field name="password" label="Password" type="password"
                     :error="$errors->first('password')"
                     placeholder="Create a strong password" autocomplete="new-password"
                     :passwordrules="\Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString()"
                     :viewable="true" />
 
-                <x-registration.field name="password_confirmation" label="Confirm password" type="password" icon="lock"
+                <x-registration.field name="password_confirmation" label="Confirm password" type="password"
                     :error="$errors->first('password_confirmation')"
                     placeholder="Re-enter your password" autocomplete="new-password"
                     :viewable="true" />
 
                 <button type="button" class="auth-button" data-step-next>
                     <span>Continue</span>
-                    <x-registration.icon name="arrow" />
                 </button>
             </div>
 
             {{-- Step 2: Company information --}}
             <div class="auth-step-panel" data-step-panel="2">
-                <x-registration.field name="company_name" label="Company name" icon="building"
+                <x-registration.field name="company_name" label="Company name"
                     :value="old('company_name')" :error="$errors->first('company_name')"
                     placeholder="Enter your company name" autocomplete="organization" />
 
-                <x-registration.field name="industry" label="Industry" icon="briefcase"
+                <x-registration.field name="industry" label="Industry"
                     :value="old('industry')" :error="$errors->first('industry')"
                     placeholder="e.g. Software, Healthcare" />
 
-                <x-registration.field name="location" label="Location" icon="pin"
+                <x-registration.field name="location" label="Location"
                     :value="old('location')" :error="$errors->first('location')"
                     placeholder="e.g. Cairo, Egypt" />
 
-                <x-registration.field name="website" label="Website" type="url" icon="globe"
+                <x-registration.field name="website" label="Website" type="url"
                     :value="old('website')" :error="$errors->first('website')"
                     placeholder="https://example.com" :required="false" />
 
@@ -96,8 +94,7 @@
                     <label class="registration-field__label" for="description">
                         Company description <span>Optional</span>
                     </label>
-                    <div class="registration-control-wrap registration-control-wrap--top">
-                        <x-registration.icon name="clipboard" class="registration-control-icon" />
+                    <div class="registration-control-wrap">
                         <textarea id="description" name="description" rows="4" maxlength="2000"
                                   class="registration-control registration-control--textarea"
                                   placeholder="Tell candidates about your company">{{ old('description') }}</textarea>
@@ -113,7 +110,6 @@
                     </button>
                     <button type="submit" class="auth-button" data-test="company-register-button">
                         <span>Submit registration</span>
-                        <x-registration.icon name="arrow" />
                     </button>
                 </div>
             </div>
