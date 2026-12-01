@@ -1,34 +1,24 @@
-<x-registration.layout
+<x-portal.auth-layout
     page-title="Log in"
-    variant="seeker"
-    eyebrow="Welcome back"
-    heading-lead="Find opportunities that"
-    heading-accent="match your skills."
-    description="Sign in to build your professional profile and take the next step in your career."
-    :features="[
-        ['label' => 'Find opportunities that match your skills'],
-        ['label' => 'Build your professional profile'],
-        ['label' => 'Take the next step in your career'],
-    ]"
-    asset="images/job-seeker-workspace.png"
+    eyebrow="Sign in"
+    aside-title="Pick up your search right where you left off."
+    aside-description="Access your saved roles, check application status updates, and manage your resume in one place."
 >
-    <div class="auth-card">
-        <x-registration.brand class="auth-mobile-brand" />
-
-        <header class="auth-heading">
-            <span class="auth-kicker">Welcome back</span>
-            <h2>Log in to your account</h2>
-            <p>Enter your email and password to continue.</p>
+    <div class="portal-auth-panel">
+        <header class="portal-auth-header">
+            <p class="portal-auth-kicker">Account access</p>
+            <h1>Log in to Shagalni</h1>
+            <p class="portal-auth-subtitle">Enter your email address and password to continue.</p>
         </header>
 
         @if (session('status'))
-            <div class="auth-alert auth-alert--success" role="status">{{ session('status') }}</div>
+            <div class="portal-alert portal-alert--success" role="status">{{ session('status') }}</div>
         @endif
 
-        <form method="POST" action="{{ route('login.store') }}" class="auth-form" novalidate>
+        <form method="POST" action="{{ route('login.store') }}" class="portal-auth-form" novalidate>
             @csrf
 
-            <x-registration.field
+            <x-portal.field
                 name="email"
                 label="Email address"
                 type="email"
@@ -39,7 +29,7 @@
                 autofocus
             />
 
-            <x-registration.field
+            <x-portal.field
                 name="password"
                 label="Password"
                 type="password"
@@ -49,30 +39,32 @@
                 :viewable="true"
             />
 
-            <div class="auth-row">
-                <label class="auth-check">
+            <div class="portal-auth-options">
+                <label class="portal-checkbox">
                     <input type="checkbox" name="remember" value="1" @checked(old('remember'))>
-                    <span>Remember me</span>
+                    <span>Keep me signed in</span>
                 </label>
 
                 @if (Route::has('password.request'))
-                    <a class="auth-link" href="{{ route('password.request') }}">Forgot password?</a>
+                    <a class="portal-link" href="{{ route('password.request') }}">Forgot password?</a>
                 @endif
             </div>
 
-            <button type="submit" class="auth-button" data-test="login-button">
-                <span>Log in</span>
+            <button type="submit" class="portal-btn portal-btn--primary portal-btn--full" data-test="login-button">
+                Log in
             </button>
         </form>
 
-        <p class="auth-switch">
-            Don't have an account?
-            <a class="auth-link" href="{{ route('register') }}">Sign up</a>
-        </p>
+        <div class="portal-auth-footer">
+            <p class="portal-auth-switch">
+                New to Shagalni?
+                <a class="portal-link portal-link--strong" href="{{ route('register') }}">Create an account</a>
+            </p>
 
-        <div class="auth-footer-links">
-            <a class="auth-link" href="{{ route('company-owner.register') }}">Hiring? Register your company</a>
-            <a class="auth-link" href="{{ route('account-reactivation.create') }}">Reactivate a deactivated account</a>
+            <div class="portal-auth-meta-links">
+                <a class="portal-link" href="{{ route('company-owner.register') }}">Hiring? Register your company</a>
+                <a class="portal-link" href="{{ route('account-reactivation.create') }}">Reactivate a deactivated account</a>
+            </div>
         </div>
     </div>
-</x-registration.layout>
+</x-portal.auth-layout>

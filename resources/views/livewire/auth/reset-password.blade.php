@@ -1,54 +1,65 @@
-<x-layouts::auth :title="__('Reset password')">
-    <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('Reset password')" :description="__('Please enter your new password below')" />
+<x-portal.auth-layout
+    page-title="Reset password"
+    eyebrow="Password recovery"
+    aside-title="Set a new password for your account."
+    aside-description="Choose a strong password that you have not used before to keep your profile and applications secure."
+>
+    <div class="portal-auth-panel">
+        <header class="portal-auth-header">
+            <p class="portal-auth-kicker">Create new password</p>
+            <h1>Reset your password</h1>
+            <p class="portal-auth-subtitle">Confirm your email address and enter your new password below.</p>
+        </header>
 
-        <!-- Session Status -->
-        <x-auth-session-status class="text-center" :status="session('status')" />
+        @if (session('status'))
+            <div class="portal-alert portal-alert--success" role="status">{{ session('status') }}</div>
+        @endif
 
-        <form method="POST" action="{{ route('password.update') }}" class="flex flex-col gap-6">
+        <form method="POST" action="{{ route('password.update') }}" class="portal-auth-form" novalidate>
             @csrf
-            <!-- Token -->
+
             <input type="hidden" name="token" value="{{ request()->route('token') }}">
 
-            <!-- Email Address -->
-            <flux:input
+            <x-portal.field
                 name="email"
-                value="{{ request('email') }}"
-                :label="__('Email')"
+                label="Email address"
                 type="email"
-                required
+                :value="old('email', request('email'))"
+                :error="$errors->first('email')"
+                placeholder="name@example.com"
                 autocomplete="email"
             />
 
-            <!-- Password -->
-            <flux:input
+            <x-portal.field
                 name="password"
-                :label="__('Password')"
+                label="New password"
                 type="password"
-                required
+                :error="$errors->first('password')"
+                placeholder="Enter your new password"
                 autocomplete="new-password"
-                :placeholder="__('Password')"
-                passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
-                viewable
+                :passwordrules="\Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString()"
+                :viewable="true"
             />
 
-            <!-- Confirm Password -->
-            <flux:input
+            <x-portal.field
                 name="password_confirmation"
-                :label="__('Confirm password')"
+                label="Confirm new password"
                 type="password"
-                required
+                :error="$errors->first('password_confirmation')"
+                placeholder="Re-enter your new password"
                 autocomplete="new-password"
-                :placeholder="__('Confirm password')"
-                passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
-                viewable
+                :viewable="true"
             />
 
-            <div class="flex items-center justify-end">
-                <flux:button type="submit" variant="primary" class="w-full" data-test="reset-password-button">
-                    {{ __('Reset password') }}
-                </flux:button>
-            </div>
+            <button type="submit" class="portal-btn portal-btn--primary portal-btn--full" data-test="reset-password-button">
+                Reset password
+            </button>
         </form>
+
+        <div class="portal-auth-footer">
+            <p class="portal-auth-switch">
+                <a class="portal-link portal-link--strong" href="{{ route('login') }}">Return to log in</a>
+            </p>
+        </div>
     </div>
-</x-layouts::auth>
+</x-portal.auth-layout>

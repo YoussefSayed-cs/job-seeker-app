@@ -1,31 +1,44 @@
-<x-layouts::auth :title="__('Forgot password')">
-    <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('Forgot password')" :description="__('Enter your email to receive a password reset link')" />
+<x-portal.auth-layout
+    page-title="Forgot password"
+    eyebrow="Password recovery"
+    aside-title="Recover access to your Shagalni account."
+    aside-description="We will send a secure, time-limited password reset link to your registered email address."
+>
+    <div class="portal-auth-panel">
+        <header class="portal-auth-header">
+            <p class="portal-auth-kicker">Password reset</p>
+            <h1>Forgot your password?</h1>
+            <p class="portal-auth-subtitle">Enter the email address associated with your account and we will send a reset link.</p>
+        </header>
 
-        <!-- Session Status -->
-        <x-auth-session-status class="text-center" :status="session('status')" />
+        @if (session('status'))
+            <div class="portal-alert portal-alert--success" role="status">{{ session('status') }}</div>
+        @endif
 
-        <form method="POST" action="{{ route('password.email') }}" class="flex flex-col gap-6">
+        <form method="POST" action="{{ route('password.email') }}" class="portal-auth-form" novalidate>
             @csrf
 
-            <!-- Email Address -->
-            <flux:input
+            <x-portal.field
                 name="email"
-                :label="__('Email address')"
+                label="Email address"
                 type="email"
-                required
+                :value="old('email')"
+                :error="$errors->first('email')"
+                placeholder="name@example.com"
+                autocomplete="email"
                 autofocus
-                placeholder="email@example.com"
             />
 
-            <flux:button variant="primary" type="submit" class="w-full" data-test="email-password-reset-link-button">
-                {{ __('Email password reset link') }}
-            </flux:button>
+            <button type="submit" class="portal-btn portal-btn--primary portal-btn--full" data-test="email-password-reset-link-button">
+                Email password reset link
+            </button>
         </form>
 
-        <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-400">
-            <span>{{ __('Or, return to') }}</span>
-            <flux:link :href="route('login')" wire:navigate>{{ __('log in') }}</flux:link>
+        <div class="portal-auth-footer">
+            <p class="portal-auth-switch">
+                Remembered your password?
+                <a class="portal-link portal-link--strong" href="{{ route('login') }}">Return to log in</a>
+            </p>
         </div>
     </div>
-</x-layouts::auth>
+</x-portal.auth-layout>

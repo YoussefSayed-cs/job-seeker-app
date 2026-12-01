@@ -26,12 +26,16 @@ const mobileNavigation = document.querySelector("[data-mobile-nav]");
 
 menuButton?.addEventListener("click", () => {
     const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-    menuButton.setAttribute("aria-expanded", String(!isOpen));
+    const nextOpen = !isOpen;
+    menuButton.setAttribute("aria-expanded", String(nextOpen));
     menuButton.setAttribute(
         "aria-label",
-        isOpen ? "Open navigation" : "Close navigation",
+        nextOpen ? "Close navigation" : "Open navigation",
     );
-    mobileNavigation?.classList.toggle("is-open", !isOpen);
+    if (menuButton.classList.contains("portal-menu-toggle")) {
+        menuButton.textContent = nextOpen ? "Close" : "Menu";
+    }
+    mobileNavigation?.classList.toggle("is-open", nextOpen);
 });
 
 mobileNavigation?.querySelectorAll("a").forEach((link) => {
@@ -39,6 +43,9 @@ mobileNavigation?.querySelectorAll("a").forEach((link) => {
         mobileNavigation.classList.remove("is-open");
         menuButton?.setAttribute("aria-expanded", "false");
         menuButton?.setAttribute("aria-label", "Open navigation");
+        if (menuButton?.classList.contains("portal-menu-toggle")) {
+            menuButton.textContent = "Menu";
+        }
     });
 });
 
@@ -128,6 +135,20 @@ if (revealElements.length) {
 
 /* ---------- Auth pages: password visibility ---------- */
 document.addEventListener("click", (event) => {
+    const portalToggle = event.target.closest("[data-portal-password-toggle]");
+    if (portalToggle) {
+        const input = portalToggle
+            .closest(".portal-field__control-wrap")
+            ?.querySelector("[data-portal-password-input]");
+        if (!input) return;
+
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        portalToggle.textContent = show ? "Hide" : "Show";
+        portalToggle.setAttribute("aria-pressed", String(show));
+        return;
+    }
+
     const toggle = event.target.closest("[data-password-toggle]");
     if (!toggle) return;
 
