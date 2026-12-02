@@ -35,7 +35,7 @@
                             name="reason"
                             maxlength="1000"
                             rows="3"
-                            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus-visible:ring-offset-slate-900"
+                            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus-visible:ring-offset-slate-900"
                         >{{ old('reason') }}</textarea>
                         @error('reason')
                             <p role="alert" class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
@@ -49,7 +49,7 @@
                         <button
                             type="button"
                             x-on:click="open = false"
-                            class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                            class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                         >
                             {{ __('Cancel') }}
                         </button>

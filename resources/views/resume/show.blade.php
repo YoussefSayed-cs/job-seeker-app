@@ -2,7 +2,7 @@
     <div class="mx-auto w-full max-w-4xl space-y-6">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-                <p class="text-xs font-bold tracking-wider text-teal-700 uppercase dark:text-teal-400">{{ __('My Profile') }}</p>
+                <p class="text-xs font-bold tracking-wider text-sky-700 uppercase dark:text-sky-400">{{ __('My Profile') }}</p>
                 <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{{ __('My Resume') }}</h1>
                 <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{{ __('Keep your resume up to date for job applications.') }}</p>
             </div>
@@ -10,7 +10,7 @@
             <a
                 href="{{ route('profile.edit') }}"
                 wire:navigate
-                class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 sm:min-h-9"
+                class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 sm:min-h-9"
             >
                 {{ __('Back to My Profile') }}
             </a>
@@ -68,7 +68,7 @@
                             type="file"
                             accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                             required
-                            class="block w-full rounded-lg border border-slate-300 bg-slate-50 p-1.5 text-sm text-slate-700 file:me-3 file:rounded-md file:border-0 file:bg-slate-900 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:file:bg-teal-700 dark:hover:file:bg-teal-600"
+                            class="block w-full rounded-lg border border-slate-300 bg-slate-50 p-1.5 text-sm text-slate-700 file:me-3 file:rounded-md file:border-0 file:bg-slate-900 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:file:bg-sky-700 dark:hover:file:bg-sky-600"
                         >
                         @error('file')
                             <p role="alert" class="mt-2 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>

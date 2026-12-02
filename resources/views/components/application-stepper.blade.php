@@ -40,14 +40,14 @@
                 @if (! $loop->last)
                     <span @class([
                         'absolute start-1/2 top-4 h-0.5 w-full',
-                        'bg-teal-600 dark:bg-teal-500' => $complete && $loop->index < $activeIndex,
+                        'bg-sky-600 dark:bg-sky-500' => $complete && $loop->index < $activeIndex,
                         'bg-slate-200 dark:bg-slate-700' => ! ($complete && $loop->index < $activeIndex),
                     ]) aria-hidden="true"></span>
                 @endif
                 <span @class([
                     'relative z-10 flex size-8 items-center justify-center rounded-full border-2 text-xs font-bold',
-                    'border-teal-600 bg-teal-600 text-white dark:border-teal-500 dark:bg-teal-500' => $complete,
-                    'border-teal-600 bg-white text-teal-700 dark:border-teal-400 dark:bg-slate-900 dark:text-teal-300' => $current,
+                    'border-sky-600 bg-sky-600 text-white dark:border-sky-500 dark:bg-sky-500' => $complete,
+                    'border-sky-600 bg-white text-sky-700 dark:border-sky-400 dark:bg-slate-900 dark:text-sky-300' => $current,
                     'border-slate-300 bg-white text-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-500' => ! $complete && ! $current,
                 ])>
                     @if ($complete)
@@ -58,7 +58,7 @@
                 </span>
                 <span @class([
                     'mt-2 text-xs font-medium',
-                    'text-teal-800 dark:text-teal-300' => $complete || $current,
+                    'text-sky-800 dark:text-sky-300' => $complete || $current,
                     'text-slate-500 dark:text-slate-400' => ! $complete && ! $current,
                 ])>{{ $label }}</span>
             </li>
@@ -85,8 +85,8 @@
                 @endif
                 <span @class([
                     'relative z-10 flex size-7 shrink-0 items-center justify-center rounded-full border-2 text-[11px] font-bold',
-                    'border-teal-600 bg-teal-600 text-white dark:border-teal-500 dark:bg-teal-500' => $complete,
-                    'border-teal-600 bg-white text-teal-700 dark:border-teal-400 dark:bg-slate-900 dark:text-teal-300' => $current,
+                    'border-sky-600 bg-sky-600 text-white dark:border-sky-500 dark:bg-sky-500' => $complete,
+                    'border-sky-600 bg-white text-sky-700 dark:border-sky-400 dark:bg-slate-900 dark:text-sky-300' => $current,
                     'border-slate-300 bg-white text-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-500' => ! $complete && ! $current,
                 ])>
                     @if ($complete)
@@ -97,7 +97,7 @@
                 </span>
                 <span @class([
                     'pt-1 text-xs font-medium',
-                    'text-teal-800 dark:text-teal-300' => $complete || $current,
+                    'text-sky-800 dark:text-sky-300' => $complete || $current,
                     'text-slate-500 dark:text-slate-400' => ! $complete && ! $current,
                 ])>{{ $label }}</span>
             </li>

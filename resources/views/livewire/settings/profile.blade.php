@@ -98,7 +98,7 @@
 
                 <form method="POST" action="{{ route('verification.send') }}" class="mt-2">
                     @csrf
-                    <button type="submit" class="inline-flex min-h-11 items-center font-semibold text-teal-800 underline underline-offset-2 hover:text-teal-950 dark:text-teal-300 dark:hover:text-teal-200 sm:min-h-0">
+                    <button type="submit" class="inline-flex min-h-11 items-center font-semibold text-sky-800 underline underline-offset-2 hover:text-sky-950 dark:text-sky-300 dark:hover:text-sky-200 sm:min-h-0">
                         {{ __('Click here to re-send the verification email.') }}
                     </button>
                 </form>
@@ -119,7 +119,7 @@
                         @if ($resume)
                             <div class="space-y-3">
                                 <div class="flex items-start gap-3">
-                                    <span class="flex size-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-teal-400" aria-hidden="true">
+                                    <span class="flex size-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-sky-700 dark:border-slate-700 dark:bg-slate-900 dark:text-sky-400" aria-hidden="true">
                                         @if ($resume->file_type->value === 'pdf')
                                             <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3.75h7.5L19 8.25v12A1.75 1.75 0 0 1 17.25 22h-10.5A1.75 1.75 0 0 1 5 20.25V5.5A1.75 1.75 0 0 1 6.75 3.75Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M14 4v5h5M8 15h2a1.5 1.5 0 0 0 0-3H8v6m6-6h1a3 3 0 0 1 0 6h-1v-6Zm-1 0v6" /></svg>
                                         @else
@@ -128,7 +128,7 @@
                                     </span>
                                     <div class="min-w-0 flex-1">
                                         <div class="flex flex-wrap items-center justify-between gap-2">
-                                            <span class="text-xs font-bold tracking-wide text-teal-700 uppercase dark:text-teal-400">{{ __('Current Resume') }}</span>
+                                            <span class="text-xs font-bold tracking-wide text-sky-700 uppercase dark:text-sky-400">{{ __('Current Resume') }}</span>
                                             <span class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700 uppercase dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">{{ $resume->file_type->value }}</span>
                                         </div>
                                         <p class="mt-1 truncate text-sm font-semibold text-slate-900 dark:text-white" title="{{ $resume->original_name }}">{{ $resume->original_name }}</p>
@@ -149,7 +149,7 @@
                             <div class="mt-4 border-t border-slate-200 pt-3 dark:border-slate-700">
                                 <a
                                     href="{{ route('resume.download') }}"
-                                    class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition hover:border-teal-600 hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-teal-400 dark:hover:text-teal-300 dark:focus-visible:ring-offset-slate-900"
+                                    class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition hover:border-sky-600 hover:text-sky-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-sky-400 dark:hover:text-sky-300 dark:focus-visible:ring-offset-slate-900"
                                 >
                                     {{ __('Download') }}
                                 </a>
@@ -175,8 +175,8 @@
                             @csrf
 
                             <div>
-                                <label for="profile-resume-file" class="flex min-h-36 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-6 text-center transition hover:border-teal-500 hover:bg-teal-50/50 focus-within:ring-2 focus-within:ring-teal-600 dark:border-slate-700 dark:bg-slate-950 dark:hover:border-teal-500 dark:hover:bg-teal-950/20">
-                                    <svg class="size-8 text-teal-700 dark:text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4.75 15.5v3.75A1.75 1.75 0 0 0 6.5 21h11a1.75 1.75 0 0 0 1.75-1.75V15.5" /></svg>
+                                <label for="profile-resume-file" class="flex min-h-36 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-6 text-center transition hover:border-sky-500 hover:bg-sky-50/50 focus-within:ring-2 focus-within:ring-sky-600 dark:border-slate-700 dark:bg-slate-950 dark:hover:border-sky-500 dark:hover:bg-sky-950/20">
+                                    <svg class="size-8 text-sky-700 dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4.75 15.5v3.75A1.75 1.75 0 0 0 6.5 21h11a1.75 1.75 0 0 0 1.75-1.75V15.5" /></svg>
                                     <span class="mt-3 text-sm font-semibold text-slate-800 dark:text-slate-200">{{ __('Drag and drop your resume, or browse files') }}</span>
                                     <span class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ __('PDF or DOCX, max 5 MB') }}</span>
                                 </label>
@@ -198,7 +198,7 @@
 
                             <button
                                 type="submit"
-                                class="inline-flex min-h-11 items-center justify-center rounded-lg bg-teal-700 px-4 text-sm font-semibold text-white transition hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 dark:bg-teal-600 dark:hover:bg-teal-500 dark:focus-visible:ring-offset-slate-900"
+                                class="inline-flex min-h-11 items-center justify-center rounded-lg bg-sky-700 px-4 text-sm font-semibold text-white transition hover:bg-sky-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:bg-sky-600 dark:hover:bg-sky-500 dark:focus-visible:ring-offset-slate-900"
                             >
                                 {{ $resume ? __('Replace resume') : __('Upload resume') }}
                             </button>

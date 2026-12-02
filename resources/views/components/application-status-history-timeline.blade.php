@@ -11,7 +11,7 @@
     ])>
         @foreach ($histories as $history)
             <li class="relative">
-                <span class="absolute -start-[1.375rem] top-1.5 size-2 rounded-full bg-teal-600 ring-4 ring-white dark:bg-teal-400 dark:ring-slate-900" aria-hidden="true"></span>
+                <span class="absolute -start-[1.375rem] top-1.5 size-2 rounded-full bg-sky-600 ring-4 ring-white dark:bg-sky-400 dark:ring-slate-900" aria-hidden="true"></span>
                 <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
                     @if (data_get($history, 'from_status'))
                         <span class="text-xs text-slate-500 dark:text-slate-400">{{ \Illuminate\Support\Str::headline(data_get($history, 'from_status.value')) }} →</span>

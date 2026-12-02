@@ -47,7 +47,7 @@
                         @if ($isPendingOrRejectedOwner)
                             <a
                                 href="{{ $companyRegistrationHref }}"
-                                class="{{ request()->routeIs('company-registration.*') ? 'border-teal-600 text-teal-700 font-semibold dark:border-teal-400 dark:text-teal-400' : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white font-medium' }} inline-flex items-center border-b-2 px-1 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+                                class="{{ request()->routeIs('company-registration.*') ? 'border-sky-600 text-sky-700 font-semibold dark:border-sky-400 dark:text-sky-400' : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white font-medium' }} inline-flex items-center border-b-2 px-1 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
                             >
                                 {{ __('Company Registration') }}
                             </a>
@@ -55,21 +55,21 @@
                             <a
                                 href="{{ route('jobs.search') }}"
                                 wire:navigate
-                                class="{{ request()->routeIs('jobs.*') ? 'border-teal-600 text-teal-700 font-semibold dark:border-teal-400 dark:text-teal-400' : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white font-medium' }} inline-flex items-center border-b-2 px-1 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+                                class="{{ request()->routeIs('jobs.*') ? 'border-sky-600 text-sky-700 font-semibold dark:border-sky-400 dark:text-sky-400' : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white font-medium' }} inline-flex items-center border-b-2 px-1 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
                             >
                                 {{ __('Browse Jobs') }}
                             </a>
                             <a
                                 href="{{ route('applications.index') }}"
                                 wire:navigate
-                                class="{{ request()->routeIs('applications.*') ? 'border-teal-600 text-teal-700 font-semibold dark:border-teal-400 dark:text-teal-400' : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white font-medium' }} inline-flex items-center border-b-2 px-1 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+                                class="{{ request()->routeIs('applications.*') ? 'border-sky-600 text-sky-700 font-semibold dark:border-sky-400 dark:text-sky-400' : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white font-medium' }} inline-flex items-center border-b-2 px-1 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
                             >
                                 {{ __('My Applications') }}
                             </a>
                             <a
                                 href="{{ route('saved-jobs.index') }}"
                                 wire:navigate
-                                class="{{ request()->routeIs('saved-jobs.*') ? 'border-teal-600 text-teal-700 font-semibold dark:border-teal-400 dark:text-teal-400' : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white font-medium' }} inline-flex items-center border-b-2 px-1 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+                                class="{{ request()->routeIs('saved-jobs.*') ? 'border-sky-600 text-sky-700 font-semibold dark:border-sky-400 dark:text-sky-400' : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white font-medium' }} inline-flex items-center border-b-2 px-1 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
                             >
                                 {{ __('Saved Jobs') }}
                             </a>
@@ -84,13 +84,13 @@
                             <button
                                 type="button"
                                 aria-label="{{ __('Notifications') }}"
-                                class="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:ring-offset-slate-900 md:min-h-9 md:min-w-9"
+                                class="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 ui-btn-interactive hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:ring-offset-slate-900 md:min-h-9 md:min-w-9"
                             >
                                 <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
                                 </svg>
                                 @if ($unreadNotifications > 0)
-                                    <span class="absolute -top-1 -end-1 inline-flex min-w-5 items-center justify-center rounded-full bg-teal-600 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white">
+                                    <span class="absolute -top-1 -end-1 inline-flex min-w-5 items-center justify-center rounded-full bg-sky-600 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white">
                                         {{ $unreadNotifications > 99 ? '99+' : $unreadNotifications }}
                                     </span>
                                 @endif
@@ -102,7 +102,7 @@
                                         {{ __('Notifications') }}
                                     </span>
                                     @if ($unreadNotifications > 0)
-                                        <span class="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-700 dark:bg-teal-950 dark:text-teal-300">
+                                        <span class="rounded-full bg-sky-50 px-2 py-0.5 text-[11px] font-semibold text-sky-700 dark:bg-sky-950 dark:text-sky-300">
                                             {{ $unreadNotifications }} {{ __('unread') }}
                                         </span>
                                     @endif
@@ -122,7 +122,7 @@
                                     <a
                                         href="{{ route('notifications.index') }}"
                                         wire:navigate
-                                        class="text-xs font-semibold text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
+                                        class="text-xs font-semibold text-sky-700 hover:text-sky-800 dark:text-sky-400 dark:hover:text-sky-300"
                                     >
                                         {{ __('View all') }}
                                     </a>
@@ -135,7 +135,7 @@
                         <button
                             type="button"
                             aria-label="{{ __('User menu') }}"
-                            class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-200 bg-white px-2 py-1 text-start transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800 dark:focus-visible:ring-offset-slate-900 md:min-h-9"
+                            class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-200 bg-white px-2 py-1 text-start ui-btn-interactive hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800 dark:focus-visible:ring-offset-slate-900 md:min-h-9"
                         >
                             @if ($user?->profile_picture_url)
                                 <img
@@ -144,7 +144,7 @@
                                     class="size-7 rounded-full object-cover"
                                 >
                             @else
-                                <span class="flex size-7 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white dark:bg-teal-600">
+                                <span class="flex size-7 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white dark:bg-sky-600">
                                     {{ $userInitials }}
                                 </span>
                             @endif
@@ -201,7 +201,7 @@
                         :aria-expanded="mobileMenuOpen.toString()"
                         aria-controls="mobile-primary-nav"
                         aria-label="{{ __('Toggle navigation menu') }}"
-                        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus-visible:ring-offset-slate-900 md:hidden"
+                        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 ui-btn-interactive hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus-visible:ring-offset-slate-900 md:hidden"
                     >
                         <svg x-show="! mobileMenuOpen" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
@@ -227,7 +227,7 @@
                         <a
                             href="{{ $companyRegistrationHref }}"
                             @click="mobileMenuOpen = false"
-                            class="{{ request()->routeIs('company-registration.*') ? 'bg-teal-50 text-teal-700 font-semibold dark:bg-teal-950/60 dark:text-teal-300' : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800' }} flex min-h-11 items-center rounded-lg px-3 text-sm"
+                            class="{{ request()->routeIs('company-registration.*') ? 'bg-sky-50 text-sky-700 font-semibold dark:bg-sky-950/60 dark:text-sky-300' : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800' }} flex min-h-11 items-center rounded-lg px-3 text-sm"
                         >
                             {{ __('Company Registration') }}
                         </a>
@@ -236,7 +236,7 @@
                             href="{{ route('jobs.search') }}"
                             wire:navigate
                             @click="mobileMenuOpen = false"
-                            class="{{ request()->routeIs('jobs.*') ? 'bg-teal-50 text-teal-700 font-semibold dark:bg-teal-950/60 dark:text-teal-300' : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800' }} flex min-h-11 items-center rounded-lg px-3 text-sm"
+                            class="{{ request()->routeIs('jobs.*') ? 'bg-sky-50 text-sky-700 font-semibold dark:bg-sky-950/60 dark:text-sky-300' : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800' }} flex min-h-11 items-center rounded-lg px-3 text-sm"
                         >
                             {{ __('Browse Jobs') }}
                         </a>
@@ -244,7 +244,7 @@
                             href="{{ route('applications.index') }}"
                             wire:navigate
                             @click="mobileMenuOpen = false"
-                            class="{{ request()->routeIs('applications.*') ? 'bg-teal-50 text-teal-700 font-semibold dark:bg-teal-950/60 dark:text-teal-300' : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800' }} flex min-h-11 items-center rounded-lg px-3 text-sm"
+                            class="{{ request()->routeIs('applications.*') ? 'bg-sky-50 text-sky-700 font-semibold dark:bg-sky-950/60 dark:text-sky-300' : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800' }} flex min-h-11 items-center rounded-lg px-3 text-sm"
                         >
                             {{ __('My Applications') }}
                         </a>
@@ -252,7 +252,7 @@
                             href="{{ route('saved-jobs.index') }}"
                             wire:navigate
                             @click="mobileMenuOpen = false"
-                            class="{{ request()->routeIs('saved-jobs.*') ? 'bg-teal-50 text-teal-700 font-semibold dark:bg-teal-950/60 dark:text-teal-300' : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800' }} flex min-h-11 items-center rounded-lg px-3 text-sm"
+                            class="{{ request()->routeIs('saved-jobs.*') ? 'bg-sky-50 text-sky-700 font-semibold dark:bg-sky-950/60 dark:text-sky-300' : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800' }} flex min-h-11 items-center rounded-lg px-3 text-sm"
                         >
                             {{ __('Saved Jobs') }}
                         </a>
@@ -260,11 +260,11 @@
                             href="{{ route('notifications.index') }}"
                             wire:navigate
                             @click="mobileMenuOpen = false"
-                            class="{{ request()->routeIs('notifications.*') ? 'bg-teal-50 text-teal-700 font-semibold dark:bg-teal-950/60 dark:text-teal-300' : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800' }} flex min-h-11 items-center justify-between rounded-lg px-3 text-sm"
+                            class="{{ request()->routeIs('notifications.*') ? 'bg-sky-50 text-sky-700 font-semibold dark:bg-sky-950/60 dark:text-sky-300' : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800' }} flex min-h-11 items-center justify-between rounded-lg px-3 text-sm"
                         >
                             <span>{{ __('Notifications') }}</span>
                             @if ($unreadNotifications > 0)
-                                <span class="rounded-full bg-teal-600 px-2 py-0.5 text-xs font-semibold text-white">{{ $unreadNotifications }}</span>
+                                <span class="rounded-full bg-sky-600 px-2 py-0.5 text-xs font-semibold text-white">{{ $unreadNotifications }}</span>
                             @endif
                         </a>
                     @endif
@@ -279,7 +279,7 @@
                     <p class="font-medium">
                         {{ __('Verify your email to apply for jobs.') }}
                         @if (session('status') === 'verification-link-sent')
-                            <span class="ms-1 font-semibold text-teal-700 dark:text-teal-300">
+                            <span class="ms-1 font-semibold text-sky-700 dark:text-sky-300">
                                 {{ __('A new verification link has been sent.') }}
                             </span>
                         @endif
@@ -289,7 +289,7 @@
                         @csrf
                         <button
                             type="submit"
-                            class="inline-flex min-h-11 items-center rounded-lg border border-amber-300 bg-white px-3 text-xs font-semibold text-amber-900 transition hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-1 dark:border-amber-700 dark:bg-amber-900/50 dark:text-amber-100 dark:hover:bg-amber-900 sm:min-h-8"
+                            class="inline-flex min-h-11 items-center rounded-lg border border-amber-300 bg-white px-3 text-xs font-semibold text-amber-900 ui-btn-interactive hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-1 dark:border-amber-700 dark:bg-amber-900/50 dark:text-amber-100 dark:hover:bg-amber-900 sm:min-h-8"
                         >
                             {{ __('Resend link') }}
                         </button>

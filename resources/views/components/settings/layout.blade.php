@@ -7,21 +7,21 @@
             <a
                 href="{{ route('profile.edit') }}"
                 wire:navigate
-                class="{{ request()->routeIs('profile.edit') ? 'bg-teal-50 text-teal-700 font-semibold dark:bg-teal-950/60 dark:text-teal-300' : 'text-slate-700 hover:bg-slate-50 font-medium dark:text-slate-300 dark:hover:bg-slate-800' }} inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-3.5 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 lg:min-h-10"
+                class="{{ request()->routeIs('profile.edit') ? 'bg-sky-50 text-sky-700 font-semibold dark:bg-sky-950/60 dark:text-sky-300' : 'text-slate-700 hover:bg-slate-50 font-medium dark:text-slate-300 dark:hover:bg-slate-800' }} inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-3.5 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 lg:min-h-10"
             >
                 {{ __('Profile & Resume') }}
             </a>
             <a
                 href="{{ route('security.edit') }}"
                 wire:navigate
-                class="{{ request()->routeIs('security.edit') ? 'bg-teal-50 text-teal-700 font-semibold dark:bg-teal-950/60 dark:text-teal-300' : 'text-slate-700 hover:bg-slate-50 font-medium dark:text-slate-300 dark:hover:bg-slate-800' }} inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-3.5 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 lg:min-h-10"
+                class="{{ request()->routeIs('security.edit') ? 'bg-sky-50 text-sky-700 font-semibold dark:bg-sky-950/60 dark:text-sky-300' : 'text-slate-700 hover:bg-slate-50 font-medium dark:text-slate-300 dark:hover:bg-slate-800' }} inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-3.5 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 lg:min-h-10"
             >
                 {{ __('Password & Security') }}
             </a>
             <a
                 href="{{ route('appearance.edit') }}"
                 wire:navigate
-                class="{{ request()->routeIs('appearance.edit') ? 'bg-teal-50 text-teal-700 font-semibold dark:bg-teal-950/60 dark:text-teal-300' : 'text-slate-700 hover:bg-slate-50 font-medium dark:text-slate-300 dark:hover:bg-slate-800' }} inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-3.5 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 lg:min-h-10"
+                class="{{ request()->routeIs('appearance.edit') ? 'bg-sky-50 text-sky-700 font-semibold dark:bg-sky-950/60 dark:text-sky-300' : 'text-slate-700 hover:bg-slate-50 font-medium dark:text-slate-300 dark:hover:bg-slate-800' }} inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-3.5 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 lg:min-h-10"
             >
                 {{ __('Appearance') }}
             </a>

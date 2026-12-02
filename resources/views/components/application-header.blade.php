@@ -27,7 +27,7 @@
         @endif
 
         <div class="min-w-0">
-            <p class="text-sm font-semibold text-teal-700 dark:text-teal-400">{{ $companyName }}</p>
+            <p class="text-sm font-semibold text-sky-700 dark:text-sky-400">{{ $companyName }}</p>
             <h2 class="mt-0.5 text-lg font-bold text-slate-900 dark:text-white">{{ data_get($application, 'job_title') }}</h2>
             <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
                 {{ __('Submitted') }} {{ data_get($application, 'submitted_at')?->format('M j, Y') }}
@@ -41,7 +41,7 @@
             <a
                 href="{{ route('applications.show', data_get($application, 'id')) }}"
                 wire:navigate
-                class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-700 transition hover:border-teal-600 hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-400 dark:hover:text-teal-300 dark:focus-visible:ring-offset-slate-900"
+                class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-700 transition hover:border-sky-600 hover:text-sky-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-300 dark:focus-visible:ring-offset-slate-900"
             >
                 {{ __('View details') }}
             </a>
