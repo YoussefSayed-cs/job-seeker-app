@@ -110,18 +110,7 @@
 
                                 <div class="divide-y divide-slate-100 dark:divide-slate-800">
                                     @forelse ($latestNotifications as $notification)
-                                        <a
-                                            href="{{ route('notifications.index') }}"
-                                            wire:navigate
-                                            class="block px-3.5 py-2.5 transition hover:bg-slate-50 dark:hover:bg-slate-800/70 {{ $notification->read_at ? '' : 'bg-teal-50/40 dark:bg-teal-950/30' }}"
-                                        >
-                                            <p class="line-clamp-2 text-xs {{ $notification->read_at ? 'text-slate-600 dark:text-slate-300' : 'font-semibold text-slate-900 dark:text-white' }}">
-                                                {{ $notification->data['message'] ?? __('You have a new notification.') }}
-                                            </p>
-                                            <p class="mt-1 text-[11px] text-slate-400 dark:text-slate-500">
-                                                {{ $notification->created_at?->diffForHumans() }}
-                                            </p>
-                                        </a>
+                                        <x-notification-item :notification="$notification" compact />
                                     @empty
                                         <div class="px-3.5 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
                                             {{ __('No notifications yet.') }}

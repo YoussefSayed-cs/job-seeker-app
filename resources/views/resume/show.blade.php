@@ -16,11 +16,7 @@
             </a>
         </div>
 
-        @if (session('status'))
-            <p role="status" class="rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-900 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-200">
-                {{ session('status') }}
-            </p>
-        @endif
+        <x-flash-toast :success="session('status')" :error="$errors->any() ? $errors->first() : null" />
 
         <div class="grid gap-5 md:grid-cols-2">
             @if ($resume)

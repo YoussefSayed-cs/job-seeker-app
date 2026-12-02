@@ -14,7 +14,7 @@
     :points="[
         ['title' => '01 · Verified company profile', 'body' => 'Your registration is reviewed by an admin once your email is verified.'],
         ['title' => '02 · Publish roles directly', 'body' => 'Manage open positions, deadlines, and applicants from the Backoffice.'],
-        ['title' => '03 · AI-assisted screening', 'body' => 'Review resume matching scores and feedback alongside every application.'],
+        ['title' => '03 · Resume review', 'body' => 'Review applicant experience alongside every application.'],
     ]"
 >
     <div class="portal-auth-panel">

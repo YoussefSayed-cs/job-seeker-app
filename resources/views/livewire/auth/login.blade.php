@@ -11,9 +11,7 @@
             <p class="portal-auth-subtitle">Enter your email address and password to continue.</p>
         </header>
 
-        @if (session('status'))
-            <div class="portal-alert portal-alert--success" role="status">{{ session('status') }}</div>
-        @endif
+        <x-flash-toast :success="session('status')" />
 
         <form method="POST" action="{{ route('login.store') }}" class="portal-auth-form" novalidate>
             @csrf

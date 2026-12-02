@@ -70,7 +70,7 @@ class Profile extends Component
             $user->sendEmailVerificationNotification();
         }
 
-        Flux::toast(variant: 'success', text: __('Profile updated.'));
+        Flux::toast(variant: 'success', text: __('Profile updated.'), duration: 4000);
     }
 
     public function updateProfilePicture(): void
@@ -106,7 +106,7 @@ class Profile extends Component
         $this->deleteProfilePictureFile($oldPicture);
         $this->reset('profilePicture');
 
-        Flux::toast(variant: 'success', text: __('Profile picture updated.'));
+        Flux::toast(variant: 'success', text: __('Profile picture updated.'), duration: 4000);
     }
 
     public function removeProfilePicture(): void
@@ -125,7 +125,7 @@ class Profile extends Component
 
         $this->deleteProfilePictureFile($oldPicture);
 
-        Flux::toast(variant: 'success', text: __('Profile picture removed.'));
+        Flux::toast(variant: 'success', text: __('Profile picture removed.'), duration: 4000);
     }
 
     private function deleteProfilePictureFile(?string $path): void

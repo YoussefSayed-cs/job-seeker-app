@@ -10,6 +10,8 @@
             $resume = $isJobSeeker ? $user->resume()->first() : null;
         @endphp
 
+        <x-flash-toast :success="session('status')" :error="$errors->any() ? $errors->first() : null" />
+
         <!-- Profile Picture -->
         <div class="flex flex-col gap-4 border-b border-slate-100 pb-6 dark:border-slate-800 sm:flex-row sm:items-center" x-data>
             <input
@@ -76,7 +78,7 @@
         </div>
 
         <!-- Personal Details Form -->
-        <form wire:submit="updateProfileInformation" class="mt-6 max-w-xl space-y-5">
+        <form wire:submit="updateProfileInformation" class="mt-6 grid gap-5 md:grid-cols-2">
             <flux:input wire:model="full_name" :label="__('Full name')" type="text" required autofocus autocomplete="name" />
 
             <div>
@@ -85,7 +87,7 @@
 
             <flux:input wire:model="phone" :label="__('Phone number')" type="tel" required autocomplete="tel" />
 
-            <div class="flex items-center gap-4 pt-1">
+            <div class="flex items-center gap-4 pt-1 md:col-span-2">
                 <flux:button variant="primary" type="submit">{{ __('Save changes') }}</flux:button>
             </div>
         </form>
@@ -111,26 +113,27 @@
                     <p class="text-sm text-slate-600 dark:text-slate-400">{{ __('Upload your resume once (PDF or DOCX, max 5 MB). Each application keeps a snapshot of the resume you applied with.') }}</p>
                 </div>
 
-                @if (session('status'))
-                    <div role="status" class="mt-4 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-900 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-200">
-                        {{ session('status') }}
-                    </div>
-                @endif
-
                 <div class="mt-5 grid gap-5 lg:grid-cols-2">
                     <!-- Current Resume Summary -->
                     <div class="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-5 shadow-sm dark:border-slate-800 dark:bg-slate-800/50">
                         @if ($resume)
                             <div class="space-y-3">
-                                <div class="flex items-start justify-between gap-2">
-                                    <span class="text-xs font-bold tracking-wide text-teal-700 uppercase dark:text-teal-400">{{ __('Current Resume') }}</span>
-                                    <span class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700 uppercase dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
-                                        {{ $resume->file_type->value }}
+                                <div class="flex items-start gap-3">
+                                    <span class="flex size-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-teal-400" aria-hidden="true">
+                                        @if ($resume->file_type->value === 'pdf')
+                                            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3.75h7.5L19 8.25v12A1.75 1.75 0 0 1 17.25 22h-10.5A1.75 1.75 0 0 1 5 20.25V5.5A1.75 1.75 0 0 1 6.75 3.75Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M14 4v5h5M8 15h2a1.5 1.5 0 0 0 0-3H8v6m6-6h1a3 3 0 0 1 0 6h-1v-6Zm-1 0v6" /></svg>
+                                        @else
+                                            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3.75h7.5L19 8.25v12A1.75 1.75 0 0 1 17.25 22h-10.5A1.75 1.75 0 0 1 5 20.25V5.5A1.75 1.75 0 0 1 6.75 3.75Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M14 4v5h5M8 13h8M8 16h8" /></svg>
+                                        @endif
                                     </span>
+                                    <div class="min-w-0 flex-1">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <span class="text-xs font-bold tracking-wide text-teal-700 uppercase dark:text-teal-400">{{ __('Current Resume') }}</span>
+                                            <span class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700 uppercase dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">{{ $resume->file_type->value }}</span>
+                                        </div>
+                                        <p class="mt-1 truncate text-sm font-semibold text-slate-900 dark:text-white" title="{{ $resume->original_name }}">{{ $resume->original_name }}</p>
+                                    </div>
                                 </div>
-                                <p class="truncate text-sm font-semibold text-slate-900 dark:text-white" title="{{ $resume->original_name }}">
-                                    {{ $resume->original_name }}
-                                </p>
                                 <dl class="grid grid-cols-2 gap-3 border-t border-slate-200 pt-3 text-xs dark:border-slate-700">
                                     <div>
                                         <dt class="text-slate-500 dark:text-slate-400">{{ __('File size') }}</dt>
@@ -146,9 +149,9 @@
                             <div class="mt-4 border-t border-slate-200 pt-3 dark:border-slate-700">
                                 <a
                                     href="{{ route('resume.download') }}"
-                                    class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-800 transition hover:border-teal-600 hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-teal-400 dark:hover:text-teal-300 sm:min-h-9"
+                                    class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition hover:border-teal-600 hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-teal-400 dark:hover:text-teal-300 dark:focus-visible:ring-offset-slate-900"
                                 >
-                                    {{ __('Download current resume') }}
+                                    {{ __('Download') }}
                                 </a>
                             </div>
                         @else
@@ -166,23 +169,28 @@
                         <h4 class="text-sm font-bold text-slate-900 dark:text-white">
                             {{ $resume ? __('Replace current resume') : __('Upload your resume') }}
                         </h4>
-                        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ __('Accepted formats: PDF, DOCX (up to 5 MB).') }}</p>
+                        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ __('PDF or DOCX, max 5 MB') }}</p>
 
-                        <form method="POST" action="{{ route('resume.store') }}" enctype="multipart/form-data" class="mt-4 space-y-4">
+                        <form method="POST" action="{{ route('resume.store') }}" enctype="multipart/form-data" class="mt-4 space-y-4" x-data x-on:dragover.prevent x-on:drop.prevent="$refs.profileResume.files = $event.dataTransfer.files; $dispatch('resume-file-selected', $event.dataTransfer.files[0]?.name)">
                             @csrf
 
                             <div>
-                                <label for="profile-resume-file" class="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                                    {{ __('Choose file') }}
+                                <label for="profile-resume-file" class="flex min-h-36 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-6 text-center transition hover:border-teal-500 hover:bg-teal-50/50 focus-within:ring-2 focus-within:ring-teal-600 dark:border-slate-700 dark:bg-slate-950 dark:hover:border-teal-500 dark:hover:bg-teal-950/20">
+                                    <svg class="size-8 text-teal-700 dark:text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4.75 15.5v3.75A1.75 1.75 0 0 0 6.5 21h11a1.75 1.75 0 0 0 1.75-1.75V15.5" /></svg>
+                                    <span class="mt-3 text-sm font-semibold text-slate-800 dark:text-slate-200">{{ __('Drag and drop your resume, or browse files') }}</span>
+                                    <span class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ __('PDF or DOCX, max 5 MB') }}</span>
                                 </label>
                                 <input
                                     id="profile-resume-file"
+                                    x-ref="profileResume"
                                     name="file"
                                     type="file"
                                     accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                                     required
-                                    class="block w-full rounded-lg border border-slate-300 bg-slate-50 p-1.5 text-xs text-slate-700 file:me-3 file:rounded-md file:border-0 file:bg-slate-900 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:file:bg-teal-700 dark:hover:file:bg-teal-600"
+                                    class="sr-only"
+                                    x-on:change="$dispatch('resume-file-selected', $event.target.files[0]?.name)"
                                 >
+                                <p class="mt-2 text-center text-xs text-slate-600 dark:text-slate-400" x-on:resume-file-selected.window="$el.textContent = $event.detail || ''"></p>
                                 @error('file')
                                     <p role="alert" class="mt-2 text-xs font-medium text-red-600 dark:text-red-400">{{ $message }}</p>
                                 @enderror
@@ -190,7 +198,7 @@
 
                             <button
                                 type="submit"
-                                class="inline-flex min-h-11 items-center justify-center rounded-lg bg-teal-700 px-4 text-xs font-semibold text-white transition hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 dark:bg-teal-600 dark:hover:bg-teal-500 dark:focus-visible:ring-offset-slate-900 sm:min-h-9"
+                                class="inline-flex min-h-11 items-center justify-center rounded-lg bg-teal-700 px-4 text-sm font-semibold text-white transition hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 dark:bg-teal-600 dark:hover:bg-teal-500 dark:focus-visible:ring-offset-slate-900"
                             >
                                 {{ $resume ? __('Replace resume') : __('Upload resume') }}
                             </button>
@@ -202,13 +210,15 @@
 
         <!-- Account Lifecycle -->
         @if ($this->showDeleteUser)
-            <section class="mt-10 space-y-6 border-t border-slate-200 pt-8 dark:border-slate-800">
-                <div>
-                    <h3 class="text-base font-bold text-slate-900 dark:text-white">{{ __('Account Management') }}</h3>
+            <section class="mt-10 space-y-5 rounded-xl border border-red-200 bg-white p-5 shadow-sm dark:border-red-900 dark:bg-slate-900 sm:p-6">
+                <div class="border-b border-red-100 pb-4 dark:border-red-950">
+                    <h3 class="text-base font-bold text-red-800 dark:text-red-300">{{ __('Danger zone') }}</h3>
                     <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{{ __('Deactivate or request permanent deletion of your account.') }}</p>
                 </div>
-                <livewire:settings.deactivate-account-form />
-                <livewire:settings.delete-user-form />
+                <div class="space-y-5 divide-y divide-red-100 dark:divide-red-950 [&>*+*]:pt-5">
+                    <livewire:settings.deactivate-account-form />
+                    <livewire:settings.delete-user-form />
+                </div>
             </section>
         @endif
     </x-settings.layout>

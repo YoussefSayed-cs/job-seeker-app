@@ -11,6 +11,7 @@ use Shagalni\Shared\Models\AiAnalysis;
 use Shagalni\Shared\Models\Application;
 use Shagalni\Shared\Models\ApplicationStatusHistory;
 use Shagalni\Shared\Models\Company;
+use Shagalni\Shared\Models\ResumeSnapshot;
 use Shagalni\Shared\Models\User;
 
 function myApplicationsCompany(): array
@@ -83,6 +84,38 @@ test('the application list is newest first, paginated, and scoped to the signed-
         ->and($response->viewData('applications')->first()->id)->toBe($ownApplications[10]->id);
 });
 
+test('the application list filters by status and preserves the filter in pagination', function () {
+    $jobSeeker = User::factory()->create(['role' => UserRole::JobSeeker]);
+    foreach (range(1, 12) as $index) {
+        myApplication($jobSeeker, ApplicationStatus::Pending, 'Pending application '.$index);
+    }
+    myApplication($jobSeeker, ApplicationStatus::Interview, 'Interview application');
+    myApplication($jobSeeker, ApplicationStatus::Accepted, 'Accepted application');
+    myApplication($jobSeeker, ApplicationStatus::Rejected, 'Rejected application');
+    myApplication($jobSeeker, ApplicationStatus::Withdrawn, 'Withdrawn application');
+
+    $inProgress = $this->actingAs($jobSeeker)
+        ->get(route('applications.index', ['status' => 'in_progress']))
+        ->assertOk()
+        ->assertDontSee('Accepted application')
+        ->assertDontSee('Rejected application')
+        ->assertDontSee('Withdrawn application')
+        ->assertSee('status=in_progress&amp;page=2', false)
+        ->assertSee('Next');
+
+    expect($inProgress->viewData('applications')->total())->toBe(13)
+        ->and($inProgress->viewData('statusFilter'))->toBe('in_progress');
+
+    $this->get(route('applications.index', ['status' => 'accepted']))
+        ->assertOk()
+        ->assertSee('Accepted application')
+        ->assertDontSee('Pending application');
+
+    $this->get(route('applications.index', ['status' => 'invalid']))
+        ->assertRedirect()
+        ->assertSessionHasErrors('status');
+});
+
 test('application detail uses snapshot values, shows owner history, and never shows AI data', function () {
     $jobSeeker = User::factory()->create(['role' => UserRole::JobSeeker]);
     [$application, $owner] = myApplication($jobSeeker, jobTitle: 'Snapshot-only job title');
@@ -93,6 +126,11 @@ test('application detail uses snapshot values, shows owner history, and never sh
         'to_status' => ApplicationStatus::UnderReview,
         'message' => 'Company owner update message.',
         'changed_by' => $owner->id,
+    ]);
+    ResumeSnapshot::query()->create([
+        'application_id' => $application->id,
+        'file_path' => 'resume-snapshots/'.$application->id.'/resume.pdf',
+        'original_name' => 'Resume snapshot.pdf',
     ]);
 
     AiAnalysis::query()->create([
@@ -109,6 +147,7 @@ test('application detail uses snapshot values, shows owner history, and never sh
         ->assertSee('Snapshot-only job title')
         ->assertSee('Applications Test Company')
         ->assertSee('Company owner update message.')
+        ->assertSee('Resume snapshot.pdf')
         ->assertDontSee('AI_SECRET_FEEDBACK')
         ->assertDontSee('AI analysis');
 });
