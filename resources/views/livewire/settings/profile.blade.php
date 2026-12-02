@@ -3,12 +3,15 @@
 
     <flux:heading level="2" class="sr-only">{{ __('Profile settings') }}</flux:heading>
 
-    <x-settings.layout :heading="__('Profile')" :subheading="__('Manage your personal information and profile picture')">
+    <x-settings.layout :heading="__('Personal Information')" :subheading="__('Keep your contact details and profile photo up to date for employers.')">
         @php
             $user = auth()->user();
+            $isJobSeeker = $user?->role === \Shagalni\Shared\Enums\UserRole::JobSeeker;
+            $resume = $isJobSeeker ? $user->resume()->first() : null;
         @endphp
 
-        <div class="my-6 flex flex-col gap-4 sm:flex-row sm:items-center" x-data>
+        <!-- Profile Picture -->
+        <div class="flex flex-col gap-4 border-b border-slate-100 pb-6 sm:flex-row sm:items-center" x-data>
             <input
                 x-ref="profilePicture"
                 type="file"
@@ -17,7 +20,7 @@
                 class="hidden"
             >
 
-            <div class="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100 text-sm font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+            <div class="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-slate-100 text-sm font-bold text-slate-700">
                 @if ($profilePicture?->isPreviewable())
                     <img src="{{ $profilePicture->temporaryUrl() }}" alt="{{ __('Profile picture preview') }}" class="size-full object-cover">
                 @elseif ($user->profile_picture_url)
@@ -62,17 +65,18 @@
                     @endif
                 </div>
 
-                <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">{{ __('JPG, PNG or WebP, max 2 MB') }}</p>
+                <p class="mt-2 text-xs text-slate-500">{{ __('JPG, PNG or WebP, max 2 MB') }}</p>
                 @error('profilePicture')
-                    <p class="mt-2 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                 @enderror
-                <p wire:loading wire:target="profilePicture" class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                <p wire:loading wire:target="profilePicture" class="mt-2 text-sm text-slate-500">
                     {{ __('Preparing preview...') }}
                 </p>
             </div>
         </div>
 
-        <form wire:submit="updateProfileInformation" class="my-6 w-full space-y-6">
+        <!-- Personal Details Form -->
+        <form wire:submit="updateProfileInformation" class="mt-6 max-w-xl space-y-5">
             <flux:input wire:model="full_name" :label="__('Full name')" type="text" required autofocus autocomplete="name" />
 
             <div>
@@ -81,29 +85,128 @@
 
             <flux:input wire:model="phone" :label="__('Phone number')" type="tel" required autocomplete="tel" />
 
-            <div class="flex items-center gap-4">
-                <flux:button variant="primary" type="submit">{{ __('Save') }}</flux:button>
+            <div class="flex items-center gap-4 pt-1">
+                <flux:button variant="primary" type="submit">{{ __('Save changes') }}</flux:button>
             </div>
         </form>
 
         @if ($this->hasUnverifiedEmail)
-            <div class="mt-4">
-                <flux:text>
-                    {{ __('Your email address is unverified.') }}
-                </flux:text>
+            <div class="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+                <p class="font-medium">{{ __('Your email address is unverified.') }}</p>
 
                 <form method="POST" action="{{ route('verification.send') }}" class="mt-2">
                     @csrf
-                    <flux:button type="submit" variant="ghost" class="text-sm">
+                    <button type="submit" class="font-semibold text-teal-800 underline underline-offset-2 hover:text-teal-950">
                         {{ __('Click here to re-send the verification email.') }}
-                    </flux:button>
+                    </button>
                 </form>
             </div>
         @endif
 
+        <!-- Resume / CV Management (Job Seekers) -->
+        @if ($isJobSeeker)
+            <section id="resume-section" class="mt-10 border-t border-slate-200 pt-8">
+                <div class="space-y-1">
+                    <h3 class="text-base font-bold text-slate-900">{{ __('Resume / CV Management') }}</h3>
+                    <p class="text-sm text-slate-600">{{ __('Upload your resume once (PDF or DOCX, max 5 MB). Each application keeps a snapshot of the resume you applied with.') }}</p>
+                </div>
+
+                @if (session('status'))
+                    <div role="status" class="mt-4 rounded-lg border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-900">
+                        {{ session('status') }}
+                    </div>
+                @endif
+
+                <div class="mt-5 grid gap-5 lg:grid-cols-2">
+                    <!-- Current Resume Summary -->
+                    <div class="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-5">
+                        @if ($resume)
+                            <div class="space-y-3">
+                                <div class="flex items-start justify-between gap-2">
+                                    <span class="text-xs font-bold tracking-wide text-teal-700 uppercase">{{ __('Current Resume') }}</span>
+                                    <span class="rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700 uppercase border border-slate-200">
+                                        {{ $resume->file_type->value }}
+                                    </span>
+                                </div>
+                                <p class="truncate text-sm font-semibold text-slate-900" title="{{ $resume->original_name }}">
+                                    {{ $resume->original_name }}
+                                </p>
+                                <dl class="grid grid-cols-2 gap-3 border-t border-slate-200 pt-3 text-xs">
+                                    <div>
+                                        <dt class="text-slate-500">{{ __('File size') }}</dt>
+                                        <dd class="mt-0.5 font-medium text-slate-900">{{ number_format($resume->file_size / 1024, 1) }} KB</dd>
+                                    </div>
+                                    <div>
+                                        <dt class="text-slate-500">{{ __('Last updated') }}</dt>
+                                        <dd class="mt-0.5 font-medium text-slate-900">{{ $resume->updated_at?->format('M j, Y') }}</dd>
+                                    </div>
+                                </dl>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-slate-200">
+                                <a
+                                    href="{{ route('resume.download') }}"
+                                    class="inline-flex h-9 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-800 transition hover:border-teal-600 hover:text-teal-800"
+                                >
+                                    {{ __('Download current resume') }}
+                                </a>
+                            </div>
+                        @else
+                            <div class="space-y-2">
+                                <p class="text-sm font-semibold text-slate-900">{{ __('No resume uploaded yet') }}</p>
+                                <p class="text-xs leading-relaxed text-slate-600">
+                                    {{ __('You need a current resume on file before applying for jobs.') }}
+                                </p>
+                            </div>
+                        @endif
+                    </div>
+
+                    <!-- Upload / Replace Resume Form -->
+                    <div class="rounded-xl border border-slate-200 bg-white p-5">
+                        <h4 class="text-sm font-bold text-slate-900">
+                            {{ $resume ? __('Replace current resume') : __('Upload your resume') }}
+                        </h4>
+                        <p class="mt-1 text-xs text-slate-500">{{ __('Accepted formats: PDF, DOCX (up to 5 MB).') }}</p>
+
+                        <form method="POST" action="{{ route('resume.store') }}" enctype="multipart/form-data" class="mt-4 space-y-4">
+                            @csrf
+
+                            <div>
+                                <label for="profile-resume-file" class="mb-1.5 block text-xs font-semibold text-slate-700">
+                                    {{ __('Choose file') }}
+                                </label>
+                                <input
+                                    id="profile-resume-file"
+                                    name="file"
+                                    type="file"
+                                    accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                                    required
+                                    class="block w-full rounded-lg border border-slate-300 bg-slate-50 p-1.5 text-xs text-slate-700 file:me-3 file:rounded-md file:border-0 file:bg-slate-900 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-slate-800"
+                                >
+                                @error('file')
+                                    <p role="alert" class="mt-2 text-xs font-medium text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="inline-flex h-9 items-center justify-center rounded-lg bg-teal-700 px-4 text-xs font-semibold text-white transition hover:bg-teal-800"
+                            >
+                                {{ $resume ? __('Replace resume') : __('Upload resume') }}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        @endif
+
+        <!-- Account Lifecycle -->
         @if ($this->showDeleteUser)
-            <section class="mt-10 space-y-6 border-t border-zinc-200 pt-8 dark:border-zinc-700">
-                <flux:heading>{{ __('Account management') }}</flux:heading>
+            <section class="mt-10 space-y-6 border-t border-slate-200 pt-8">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">{{ __('Account Management') }}</h3>
+                    <p class="mt-1 text-sm text-slate-600">{{ __('Deactivate or request permanent deletion of your account.') }}</p>
+                </div>
                 <livewire:settings.deactivate-account-form />
                 <livewire:settings.delete-user-form />
             </section>

@@ -39,7 +39,15 @@ Route::get('/account-deletion/{user}/cancel', [AccountDeletionController::class,
     ->name('account-deletion.cancel');
 
 Route::middleware(['auth'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+    Route::get('/dashboard', function (\Illuminate\Http\Request $request) {
+        $user = $request->user();
+
+        if ($user?->role === \Shagalni\Shared\Enums\UserRole::CompanyOwner) {
+            return redirect()->route('profile.edit');
+        }
+
+        return redirect()->route('jobs.search');
+    })->name('dashboard');
 
     Route::get('/resume', [ResumeController::class, 'show'])->name('resume.show');
     Route::post('/resume', [ResumeController::class, 'store'])->name('resume.store');

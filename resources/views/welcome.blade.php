@@ -31,7 +31,9 @@
 
             <div class="portal-header__actions">
                 @auth
-                    <a class="portal-btn portal-btn--primary portal-btn--sm" href="{{ route('dashboard') }}">Dashboard</a>
+                    <a class="portal-btn portal-btn--primary portal-btn--sm" href="{{ auth()->user()?->role === \Shagalni\Shared\Enums\UserRole::CompanyOwner ? route('profile.edit') : route('jobs.search') }}">
+                        {{ auth()->user()?->role === \Shagalni\Shared\Enums\UserRole::CompanyOwner ? 'My profile' : 'Browse jobs' }}
+                    </a>
                 @else
                     @if (Route::has('login'))
                         <a class="portal-nav-link" href="{{ route('login') }}">Log in</a>
@@ -58,7 +60,9 @@
                 <a href="{{ route('company-owner.register') }}">For employers</a>
                 <div class="portal-mobile-nav__actions">
                     @auth
-                        <a class="portal-btn portal-btn--primary portal-btn--full" href="{{ route('dashboard') }}">Dashboard</a>
+                        <a class="portal-btn portal-btn--primary portal-btn--full" href="{{ auth()->user()?->role === \Shagalni\Shared\Enums\UserRole::CompanyOwner ? route('profile.edit') : route('jobs.search') }}">
+                            {{ auth()->user()?->role === \Shagalni\Shared\Enums\UserRole::CompanyOwner ? 'My profile' : 'Browse jobs' }}
+                        </a>
                     @else
                         @if (Route::has('login'))
                             <a class="portal-btn portal-btn--secondary portal-btn--full" href="{{ route('login') }}">Log in</a>
@@ -130,8 +134,10 @@
 
                     <div class="portal-welcome-hero__actions portal-anim portal-anim--5">
                         @auth
-                            <a class="portal-btn portal-btn--primary" href="{{ route('dashboard') }}">Go to dashboard</a>
-                            <a class="portal-btn portal-btn--light" href="{{ route('jobs.search') }}">Browse all jobs</a>
+                            <a class="portal-btn portal-btn--primary" href="{{ auth()->user()?->role === \Shagalni\Shared\Enums\UserRole::CompanyOwner ? route('profile.edit') : route('jobs.search') }}">
+                                {{ auth()->user()?->role === \Shagalni\Shared\Enums\UserRole::CompanyOwner ? 'My profile' : 'Browse all jobs' }}
+                            </a>
+                            <a class="portal-btn portal-btn--light" href="{{ route('applications.index') }}">My applications</a>
                         @else
                             @if (Route::has('register'))
                                 <a class="portal-btn portal-btn--primary" href="{{ route('register') }}">Create candidate profile</a>
@@ -159,8 +165,9 @@
                         <a href="{{ route('password.request') }}">Reset password</a>
                     @endif
                 @else
-                    <a href="{{ route('dashboard') }}">Dashboard</a>
                     <a href="{{ route('jobs.search') }}">Browse jobs</a>
+                    <a href="{{ route('applications.index') }}">My applications</a>
+                    <a href="{{ route('profile.edit') }}">My profile</a>
                 @endguest
                 <a href="{{ route('company-owner.register') }}">For employers</a>
             </nav>

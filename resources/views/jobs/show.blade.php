@@ -1,159 +1,244 @@
+@php
+    use Illuminate\Support\Facades\Storage;
+    use Illuminate\Support\Str;
+
+    $formatEnum = static fn (?string $value): string => match ($value) {
+        'full_time' => 'Full-time',
+        'part_time' => 'Part-time',
+        'internship' => 'Internship',
+        'freelance' => 'Freelance',
+        'contract' => 'Contract',
+        'on_site' => 'On-site',
+        'remote' => 'Remote',
+        'hybrid' => 'Hybrid',
+        'entry_level' => 'Entry Level',
+        'junior' => 'Junior',
+        'mid_level' => 'Mid-Level',
+        'senior' => 'Senior',
+        default => $value ? Str::headline($value) : '',
+    };
+
+    $salaryLabel = null;
+    if ($job->salary_min !== null || $job->salary_max !== null) {
+        if ($job->salary_min !== null && $job->salary_max !== null) {
+            $salaryLabel = $job->salary_min.' – '.$job->salary_max;
+        } elseif ($job->salary_min !== null) {
+            $salaryLabel = 'From '.$job->salary_min;
+        } else {
+            $salaryLabel = 'Up to '.$job->salary_max;
+        }
+    }
+@endphp
+
 <x-layouts::app :title="$job->title">
-    <div class="mx-auto w-full max-w-4xl space-y-6">
+    <div class="mx-auto w-full max-w-6xl space-y-6">
         <div>
-            <flux:link :href="route('jobs.search')" wire:navigate>
-                {{ __('Back to jobs') }}
-            </flux:link>
+            <a
+                href="{{ route('jobs.search') }}"
+                wire:navigate
+                class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition hover:text-teal-700"
+            >
+                <span aria-hidden="true">←</span>
+                <span>{{ __('Back to Browse Jobs') }}</span>
+            </a>
         </div>
 
-        <article class="space-y-6 rounded-xl border border-zinc-200 p-5 md:p-8 dark:border-zinc-700">
-            <header class="space-y-2">
-                <flux:heading level="1" size="xl">{{ $job->title }}</flux:heading>
-                <flux:text>{{ $job->company?->name }} · {{ $job->location }}</flux:text>
-                <flux:text>{{ $job->employment_type->value }} · {{ $job->work_location_type->value }}</flux:text>
-            </header>
+        @if (session('status'))
+            <div role="status" class="rounded-lg border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-900">
+                {{ session('status') }}
+            </div>
+        @endif
 
-            <section class="grid gap-4 md:grid-cols-2">
-                <div>
-                    <flux:heading level="2" size="lg">{{ __('Job details') }}</flux:heading>
-                    <dl class="mt-3 grid grid-cols-1 gap-3">
-                        <div>
-                            <dt class="text-sm text-zinc-500">{{ __('Category') }}</dt>
-                            <dd>{{ $job->category?->name ?? __('Not specified') }}</dd>
-                        </div>
-                        @if ($job->required_skills)
-                            <div>
-                                <dt class="text-sm text-zinc-500">{{ __('Required skills') }}</dt>
-                                <dd class="whitespace-pre-line">{{ $job->required_skills }}</dd>
-                            </div>
-                        @endif
-                        @if ($job->salary_min !== null || $job->salary_max !== null)
-                            <div>
-                                <dt class="text-sm text-zinc-500">{{ __('Salary range') }}</dt>
-                                <dd>
-                                    @if ($job->salary_min !== null)
-                                        {{ $job->salary_min }}
-                                    @endif
-                                    @if ($job->salary_min !== null && $job->salary_max !== null)
-                                        –
-                                    @endif
-                                    @if ($job->salary_max !== null)
-                                        {{ $job->salary_max }}
-                                    @endif
-                                </dd>
-                            </div>
-                        @endif
-                        @if ($job->experience_level)
-                            <div>
-                                <dt class="text-sm text-zinc-500">{{ __('Experience level') }}</dt>
-                                <dd>{{ $job->experience_level->value }}</dd>
-                            </div>
-                        @endif
-                        @if ($job->application_deadline)
-                            <div>
-                                <dt class="text-sm text-zinc-500">{{ __('Application deadline') }}</dt>
-                                <dd>{{ $job->application_deadline->format('M j, Y') }}</dd>
-                            </div>
-                        @endif
-                        <div>
-                            <dt class="text-sm text-zinc-500">{{ __('Published') }}</dt>
-                            <dd>{{ $job->created_at?->format('M j, Y') ?? __('Not specified') }}</dd>
-                        </div>
-                    </dl>
-                </div>
-
-                <div>
-                    <flux:heading level="2" size="lg">{{ __('Company') }}</flux:heading>
-                    <dl class="mt-3 grid grid-cols-1 gap-3">
+        <div class="grid gap-6 lg:grid-cols-[1fr_340px]">
+            <!-- Main Role Content -->
+            <article class="space-y-6 rounded-xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+                <header class="space-y-4 border-b border-slate-100 pb-6">
+                    <div class="flex items-start gap-4">
                         @if ($job->company?->logo)
-                            <div>
-                                <img
-                                    src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($job->company->logo) }}"
-                                    alt="{{ $job->company->name }}"
-                                    class="max-h-20 max-w-40 object-contain"
-                                >
-                            </div>
-                        @endif
-                        <div>
-                            <dt class="text-sm text-zinc-500">{{ __('Name') }}</dt>
-                            <dd>{{ $job->company?->name ?? __('Not specified') }}</dd>
-                        </div>
-                        @if ($job->company?->location)
-                            <div>
-                                <dt class="text-sm text-zinc-500">{{ __('Location') }}</dt>
-                                <dd>{{ $job->company->location }}</dd>
-                            </div>
-                        @endif
-                        @if ($job->company?->description)
-                            <div>
-                                <dt class="text-sm text-zinc-500">{{ __('About') }}</dt>
-                                <dd class="whitespace-pre-line">{{ $job->company->description }}</dd>
-                            </div>
-                        @endif
-                        @if ($job->company?->website)
-                            <div>
-                                <dt class="text-sm text-zinc-500">{{ __('Website') }}</dt>
-                                <dd>
-                                    <a href="{{ $job->company->website }}" target="_blank" rel="noopener noreferrer" class="underline">
-                                        {{ $job->company->website }}
-                                    </a>
-                                </dd>
-                            </div>
-                        @endif
-                    </dl>
-                </div>
-            </section>
-
-            <section class="space-y-5">
-                <div>
-                    <flux:heading level="2" size="lg">{{ __('Description') }}</flux:heading>
-                    <div class="mt-2 whitespace-pre-line">{{ $job->description }}</div>
-                </div>
-                <div>
-                    <flux:heading level="2" size="lg">{{ __('Requirements') }}</flux:heading>
-                    <div class="mt-2 whitespace-pre-line">{{ $job->requirements }}</div>
-                </div>
-            </section>
-
-            <section class="border-t border-zinc-200 pt-5 dark:border-zinc-700">
-                <div class="flex flex-wrap items-center gap-3">
-                    @if ($applicationIneligibilityReason === null)
-                        <form
-                            method="POST"
-                            action="{{ route('jobs.apply', $job) }}"
-                            onsubmit="this.querySelector('button[type=submit]').disabled = true"
-                        >
-                            @csrf
-                            <flux:button type="submit" variant="primary">
-                                {{ __('Apply for this job') }}
-                            </flux:button>
-                        </form>
-                    @elseif ($applicationIneligibilityReason === 'Upload a resume before applying.')
-                        <flux:text>
-                            {{ $applicationIneligibilityReason }}
-                            <flux:link :href="route('resume.show')" wire:navigate>{{ __('Upload your resume') }}</flux:link>
-                        </flux:text>
-                    @else
-                        <flux:text>{{ $applicationIneligibilityReason }}</flux:text>
-                    @endif
-
-                    @if ($job->isAcceptingApplications())
-                        @if ($isSaved)
-                            <flux:button :href="route('saved-jobs.index')" variant="outline" wire:navigate>
-                                {{ __('View saved jobs') }}
-                            </flux:button>
+                            <img
+                                src="{{ Storage::disk('public')->url($job->company->logo) }}"
+                                alt="{{ $job->company->name }}"
+                                class="size-14 shrink-0 rounded-lg border border-slate-200 object-cover"
+                            >
                         @else
-                            <form method="POST" action="{{ route('saved-jobs.store') }}">
-                                @csrf
-                                <input type="hidden" name="job_id" value="{{ $job->id }}">
-                                <flux:button type="submit" variant="outline">
-                                    {{ __('Save for later') }}
-                                </flux:button>
-                            </form>
+                            <span class="flex size-14 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 text-lg font-bold text-slate-700">
+                                {{ mb_strtoupper(mb_substr((string) ($job->company?->name ?? 'C'), 0, 1)) }}
+                            </span>
                         @endif
-                    @endif
-                </div>
-            </section>
-        </article>
+
+                        <div class="min-w-0">
+                            <p class="text-sm font-semibold text-teal-700">{{ $job->company?->name }}</p>
+                            <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                                {{ $job->title }}
+                            </h1>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <span class="rounded-md bg-slate-100 px-2.5 py-1 font-medium text-slate-700">
+                            {{ $job->location }}
+                        </span>
+                        <span class="rounded-md bg-slate-100 px-2.5 py-1 font-medium text-slate-700">
+                            {{ $formatEnum($job->employment_type->value) }}
+                        </span>
+                        <span class="rounded-md bg-slate-100 px-2.5 py-1 font-medium text-slate-700">
+                            {{ $formatEnum($job->work_location_type->value) }}
+                        </span>
+                        @if ($job->experience_level)
+                            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-medium text-slate-700">
+                                {{ $formatEnum($job->experience_level->value) }}
+                            </span>
+                        @endif
+                        @if ($salaryLabel)
+                            <span class="rounded-md bg-teal-50 px-2.5 py-1 font-semibold text-teal-800">
+                                {{ $salaryLabel }}
+                            </span>
+                        @endif
+                    </div>
+                </header>
+
+                <section class="space-y-3">
+                    <h2 class="text-lg font-bold text-slate-900">{{ __('Description') }}</h2>
+                    <div class="whitespace-pre-line text-sm leading-relaxed text-slate-700">{{ $job->description }}</div>
+                </section>
+
+                <section class="space-y-3 border-t border-slate-100 pt-6">
+                    <h2 class="text-lg font-bold text-slate-900">{{ __('Requirements') }}</h2>
+                    <div class="whitespace-pre-line text-sm leading-relaxed text-slate-700">{{ $job->requirements }}</div>
+                </section>
+
+                @if ($job->required_skills)
+                    <section class="space-y-3 border-t border-slate-100 pt-6">
+                        <h2 class="text-lg font-bold text-slate-900">{{ __('Required Skills') }}</h2>
+                        <div class="whitespace-pre-line text-sm leading-relaxed text-slate-700">{{ $job->required_skills }}</div>
+                    </section>
+                @endif
+            </article>
+
+            <!-- Right Sidebar: Actions, Details, Company -->
+            <aside class="space-y-5">
+                <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
+                    <h2 class="text-sm font-bold tracking-wide text-slate-900 uppercase">{{ __('Application') }}</h2>
+
+                    <div class="space-y-3">
+                        @if ($applicationIneligibilityReason === null)
+                            <form
+                                method="POST"
+                                action="{{ route('jobs.apply', $job) }}"
+                                onsubmit="this.querySelector('button[type=submit]').disabled = true"
+                            >
+                                @csrf
+                                <button
+                                    type="submit"
+                                    class="inline-flex h-10 w-full items-center justify-center rounded-lg bg-teal-700 px-4 text-sm font-semibold text-white transition hover:bg-teal-800"
+                                >
+                                    {{ __('Apply for this job') }}
+                                </button>
+                            </form>
+                        @elseif ($applicationIneligibilityReason === 'Upload a resume before applying.')
+                            <div class="rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-900">
+                                <p>{{ $applicationIneligibilityReason }}</p>
+                                <a
+                                    href="{{ route('resume.show') }}"
+                                    wire:navigate
+                                    class="mt-2 inline-block font-semibold text-teal-800 underline underline-offset-2"
+                                >
+                                    {{ __('Upload your resume') }}
+                                </a>
+                            </div>
+                        @else
+                            <div class="rounded-lg border border-slate-200 bg-slate-50 p-3.5 text-sm font-medium text-slate-700">
+                                {{ $applicationIneligibilityReason }}
+                            </div>
+                        @endif
+
+                        @if ($job->isAcceptingApplications())
+                            @if ($isSaved)
+                                <a
+                                    href="{{ route('saved-jobs.index') }}"
+                                    wire:navigate
+                                    class="inline-flex h-10 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                                >
+                                    {{ __('View saved jobs') }}
+                                </a>
+                            @else
+                                <form method="POST" action="{{ route('saved-jobs.store') }}">
+                                    @csrf
+                                    <input type="hidden" name="job_id" value="{{ $job->id }}">
+                                    <button
+                                        type="submit"
+                                        class="inline-flex h-10 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-teal-600 hover:text-teal-800"
+                                    >
+                                        {{ __('Save for later') }}
+                                    </button>
+                                </form>
+                            @endif
+                        @endif
+                    </div>
+
+                    <dl class="space-y-3 border-t border-slate-100 pt-4 text-sm">
+                        <div class="flex items-center justify-between gap-4">
+                            <dt class="text-slate-500">{{ __('Category') }}</dt>
+                            <dd class="font-medium text-slate-900">{{ $job->category?->name ?? __('Not specified') }}</dd>
+                        </div>
+
+                        @if ($salaryLabel)
+                            <div class="flex items-center justify-between gap-4">
+                                <dt class="text-slate-500">{{ __('Salary range') }}</dt>
+                                <dd class="font-medium text-slate-900">{{ $salaryLabel }}</dd>
+                            </div>
+                        @endif
+
+                        @if ($job->experience_level)
+                            <div class="flex items-center justify-between gap-4">
+                                <dt class="text-slate-500">{{ __('Experience') }}</dt>
+                                <dd class="font-medium text-slate-900">{{ $formatEnum($job->experience_level->value) }}</dd>
+                            </div>
+                        @endif
+
+                        @if ($job->application_deadline)
+                            <div class="flex items-center justify-between gap-4">
+                                <dt class="text-slate-500">{{ __('Deadline') }}</dt>
+                                <dd class="font-medium text-slate-900">{{ $job->application_deadline->format('M j, Y') }}</dd>
+                            </div>
+                        @endif
+
+                        <div class="flex items-center justify-between gap-4">
+                            <dt class="text-slate-500">{{ __('Published') }}</dt>
+                            <dd class="font-medium text-slate-900">{{ $job->created_at?->format('M j, Y') ?? __('Not specified') }}</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
+                    <h2 class="text-sm font-bold tracking-wide text-slate-900 uppercase">{{ __('About the Company') }}</h2>
+
+                    <div class="space-y-2 text-sm">
+                        <p class="font-semibold text-slate-900">{{ $job->company?->name ?? __('Not specified') }}</p>
+
+                        @if ($job->company?->location)
+                            <p class="text-xs text-slate-500">{{ $job->company->location }}</p>
+                        @endif
+
+                        @if ($job->company?->description)
+                            <p class="whitespace-pre-line text-slate-600">{{ $job->company->description }}</p>
+                        @endif
+
+                        @if ($job->company?->website)
+                            <p class="pt-1">
+                                <a
+                                    href="{{ $job->company->website }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="font-medium text-teal-700 underline underline-offset-2 hover:text-teal-800"
+                                >
+                                    {{ $job->company->website }}
+                                </a>
+                            </p>
+                        @endif
+                    </div>
+                </section>
+            </aside>
+        </div>
     </div>
 </x-layouts::app>

@@ -1,74 +1,89 @@
 <x-layouts::app :title="__('My Resume')">
-    <div class="mx-auto w-full max-w-3xl space-y-6">
-        <div>
-            <flux:heading level="1" size="xl">{{ __('My Resume') }}</flux:heading>
-            <flux:subheading>{{ __('Keep your resume up to date for job applications.') }}</flux:subheading>
+    <div class="mx-auto w-full max-w-4xl space-y-6">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <p class="text-xs font-bold tracking-wider text-teal-700 uppercase">{{ __('My Profile') }}</p>
+                <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900">{{ __('My Resume') }}</h1>
+                <p class="mt-1 text-sm text-slate-600">{{ __('Keep your resume up to date for job applications.') }}</p>
+            </div>
+
+            <a
+                href="{{ route('profile.edit') }}"
+                wire:navigate
+                class="inline-flex h-9 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+            >
+                {{ __('Back to My Profile') }}
+            </a>
         </div>
 
         @if (session('status'))
-            <p role="status" class="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800 dark:border-green-900 dark:bg-green-950 dark:text-green-200">
+            <p role="status" class="rounded-lg border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-900">
                 {{ session('status') }}
             </p>
         @endif
 
-        @if ($resume)
-            <section class="space-y-4 rounded-xl border border-zinc-200 p-5 dark:border-zinc-700">
+        <div class="grid gap-5 md:grid-cols-2">
+            @if ($resume)
+                <section class="flex flex-col justify-between space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
+                    <div class="space-y-3">
+                        <h2 class="text-base font-bold text-slate-900">{{ __('Current resume') }}</h2>
+                        <p class="truncate text-sm font-medium text-slate-800">{{ $resume->original_name }}</p>
+
+                        <dl class="grid grid-cols-2 gap-3 border-t border-slate-100 pt-3 text-sm">
+                            <div>
+                                <dt class="text-xs text-slate-500">{{ __('File size') }}</dt>
+                                <dd class="mt-1 font-medium text-slate-900">{{ number_format($resume->file_size / 1024, 1) }} KB</dd>
+                            </div>
+                            <div>
+                                <dt class="text-xs text-slate-500">{{ __('Uploaded') }}</dt>
+                                <dd class="mt-1 font-medium text-slate-900">{{ $resume->updated_at?->format('M j, Y') }}</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <div class="pt-2">
+                        <flux:button :href="route('resume.download')" variant="outline">
+                            {{ __('Download resume') }}
+                        </flux:button>
+                    </div>
+                </section>
+            @else
+                <div class="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-sm text-slate-600">
+                    {{ __('You have not uploaded a resume yet.') }}
+                </div>
+            @endif
+
+            <section class="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
                 <div>
-                    <flux:heading level="2" size="lg">{{ __('Current resume') }}</flux:heading>
-                    <flux:text>{{ $resume->original_name }}</flux:text>
+                    <h2 class="text-base font-bold text-slate-900">{{ $resume ? __('Replace resume') : __('Upload resume') }}</h2>
+                    <p class="mt-1 text-xs text-slate-500">{{ __('PDF or DOCX, up to 5 MB.') }}</p>
                 </div>
 
-                <dl class="grid gap-3 text-sm sm:grid-cols-2">
-                    <div>
-                        <dt class="text-zinc-500 dark:text-zinc-400">{{ __('File size') }}</dt>
-                        <dd class="mt-1 text-zinc-900 dark:text-zinc-100">{{ number_format($resume->file_size / 1024, 1) }} KB</dd>
-                    </div>
-                    <div>
-                        <dt class="text-zinc-500 dark:text-zinc-400">{{ __('Uploaded') }}</dt>
-                        <dd class="mt-1 text-zinc-900 dark:text-zinc-100">{{ $resume->updated_at?->format('M j, Y') }}</dd>
-                    </div>
-                </dl>
+                <form method="POST" action="{{ route('resume.store') }}" enctype="multipart/form-data" class="space-y-4">
+                    @csrf
 
-                <flux:button :href="route('resume.download')" variant="outline" icon="arrow-down-tray">
-                    {{ __('Download resume') }}
-                </flux:button>
+                    <div>
+                        <label for="resume-file" class="mb-2 block text-xs font-semibold text-slate-700">
+                            {{ __('Resume file') }}
+                        </label>
+                        <input
+                            id="resume-file"
+                            name="file"
+                            type="file"
+                            accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                            required
+                            class="block w-full rounded-lg border border-slate-300 bg-slate-50 p-1.5 text-sm text-slate-700 file:me-3 file:rounded-md file:border-0 file:bg-slate-900 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-slate-800"
+                        >
+                        @error('file')
+                            <p role="alert" class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <flux:button type="submit" variant="primary">
+                        {{ $resume ? __('Replace resume') : __('Upload resume') }}
+                    </flux:button>
+                </form>
             </section>
-        @else
-            <p class="rounded-xl border border-dashed border-zinc-300 p-5 text-sm text-zinc-600 dark:border-zinc-700 dark:text-zinc-300">
-                {{ __('You have not uploaded a resume yet.') }}
-            </p>
-        @endif
-
-        <section class="space-y-4 rounded-xl border border-zinc-200 p-5 dark:border-zinc-700">
-            <div>
-                <flux:heading level="2" size="lg">{{ $resume ? __('Replace resume') : __('Upload resume') }}</flux:heading>
-                <flux:text>{{ __('PDF or DOCX, up to 5 MB.') }}</flux:text>
-            </div>
-
-            <form method="POST" action="{{ route('resume.store') }}" enctype="multipart/form-data" class="space-y-4">
-                @csrf
-
-                <div>
-                    <label for="resume-file" class="mb-2 block text-sm font-medium text-zinc-700 dark:text-zinc-200">
-                        {{ __('Resume file') }}
-                    </label>
-                    <input
-                        id="resume-file"
-                        name="file"
-                        type="file"
-                        accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                        required
-                        class="block w-full text-sm text-zinc-700 file:me-4 file:rounded-md file:border-0 file:bg-zinc-100 file:px-3 file:py-2 file:text-sm file:font-medium file:text-zinc-800 hover:file:bg-zinc-200 dark:text-zinc-200 dark:file:bg-zinc-700 dark:file:text-zinc-100 dark:hover:file:bg-zinc-600"
-                    >
-                    @error('file')
-                        <p role="alert" class="mt-2 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <flux:button type="submit" variant="primary">
-                    {{ $resume ? __('Replace resume') : __('Upload resume') }}
-                </flux:button>
-            </form>
-        </section>
+        </div>
     </div>
 </x-layouts::app>

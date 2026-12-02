@@ -20,12 +20,12 @@ test('users can authenticate using the login screen', function () {
 
     $response
         ->assertSessionHasNoErrors()
-        ->assertRedirect(route('dashboard', absolute: false));
+        ->assertRedirect(route('jobs.search', absolute: false));
 
     $this->assertAuthenticated();
 });
 
-test('unverified users can authenticate and access the dashboard', function () {
+test('unverified users can authenticate and browse jobs', function () {
     $user = User::factory()->unverified()->create();
 
     $response = $this->post(route('login.store'), [
@@ -33,10 +33,10 @@ test('unverified users can authenticate and access the dashboard', function () {
         'password' => 'password',
     ]);
 
-    $response->assertRedirect(route('dashboard', absolute: false));
+    $response->assertRedirect(route('jobs.search', absolute: false));
     $this->assertAuthenticated();
 
-    $this->get(route('dashboard'))->assertOk();
+    $this->get(route('jobs.search'))->assertOk();
 });
 
 test('users can not authenticate with invalid password', function () {
@@ -84,12 +84,12 @@ test('an existing session is terminated when the account becomes inaccessible', 
     $this->post(route('login.store'), [
         'email' => $user->email,
         'password' => 'password',
-    ])->assertRedirect(route('dashboard', absolute: false));
+    ])->assertRedirect(route('jobs.search', absolute: false));
 
     $user->forceFill(['status' => AccountStatus::Suspended])->save();
     Auth::forgetGuards();
 
-    $this->get(route('dashboard'))
+    $this->get(route('jobs.search'))
         ->assertRedirect(route('login'));
 
     $this->assertGuest();

@@ -2,16 +2,11 @@
     'sidebar' => false,
 ])
 
-@if($sidebar)
-    <flux:sidebar.brand :name="config('app.name', 'Shagalni')" {{ $attributes }}>
-        <x-slot name="logo" class="flex aspect-square size-8 items-center justify-center rounded-md bg-accent-content text-accent-foreground">
-            <x-app-logo-icon class="size-5 fill-current text-white dark:text-black" />
-        </x-slot>
-    </flux:sidebar.brand>
-@else
-    <flux:brand :name="config('app.name', 'Shagalni')" {{ $attributes }}>
-        <x-slot name="logo" class="flex aspect-square size-8 items-center justify-center rounded-md bg-accent-content text-accent-foreground">
-            <x-app-logo-icon class="size-5 fill-current text-white dark:text-black" />
-        </x-slot>
-    </flux:brand>
-@endif
+@php
+    $configuredName = config('app.name', 'Shagalni');
+    $brandName = in_array($configuredName, ['Laravel', 'job-seeker-app', ''], true) ? 'Shagalni' : $configuredName;
+@endphp
+
+<a {{ $attributes->merge(['class' => 'inline-flex items-baseline font-extrabold tracking-tight text-slate-900 select-none'.($sidebar ? ' text-xl' : ' text-lg')]) }}>
+    <span>{{ $brandName }}</span><span class="text-teal-600">.</span>
+</a>

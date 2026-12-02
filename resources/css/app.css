@@ -26,16 +26,16 @@
     --color-zinc-900: #171717;
     --color-zinc-950: #0a0a0a;
 
-    --color-accent: #137c60;
-    --color-accent-content: #0d674f;
+    --color-accent: #0f766e;
+    --color-accent-content: #0d675f;
     --color-accent-foreground: var(--color-white);
 }
 
 @layer theme {
     .dark {
-        --color-accent: #8fe4c2;
-        --color-accent-content: #b1f1d7;
-        --color-accent-foreground: #07261d;
+        --color-accent: #14b8a6;
+        --color-accent-content: #2dd4bf;
+        --color-accent-foreground: #042f2e;
     }
 }
 
