@@ -28,15 +28,17 @@
             $salaryLabel = 'Up to '.$job->salary_max;
         }
     }
+
+    $companyInitial = mb_strtoupper(mb_substr((string) ($job->company?->name ?? 'C'), 0, 1));
 @endphp
 
 <x-layouts::app :title="$job->title">
-    <div class="mx-auto w-full max-w-6xl space-y-6">
+    <div class="space-y-6">
         <div>
             <a
                 href="{{ route('jobs.search') }}"
                 wire:navigate
-                class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition hover:text-teal-700"
+                class="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-slate-600 transition hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:text-slate-400 dark:hover:text-teal-400 sm:min-h-0"
             >
                 <span aria-hidden="true">←</span>
                 <span>{{ __('Back to Browse Jobs') }}</span>
@@ -44,53 +46,57 @@
         </div>
 
         @if (session('status'))
-            <div role="status" class="rounded-lg border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-900">
+            <div role="status" class="rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-900 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-200">
                 {{ session('status') }}
             </div>
         @endif
 
         <div class="grid gap-6 lg:grid-cols-[1fr_340px]">
             <!-- Main Role Content -->
-            <article class="space-y-6 rounded-xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
-                <header class="space-y-4 border-b border-slate-100 pb-6">
+            <article class="space-y-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+                <header class="space-y-4 border-b border-slate-100 pb-6 dark:border-slate-800">
                     <div class="flex items-start gap-4">
                         @if ($job->company?->logo)
                             <img
                                 src="{{ Storage::disk('public')->url($job->company->logo) }}"
                                 alt="{{ $job->company->name }}"
-                                class="size-14 shrink-0 rounded-lg border border-slate-200 object-cover"
+                                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
+                                class="size-14 shrink-0 rounded-lg border border-slate-200 object-cover dark:border-slate-700"
                             >
+                            <span class="hidden size-14 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 text-lg font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                                {{ $companyInitial }}
+                            </span>
                         @else
-                            <span class="flex size-14 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 text-lg font-bold text-slate-700">
-                                {{ mb_strtoupper(mb_substr((string) ($job->company?->name ?? 'C'), 0, 1)) }}
+                            <span class="flex size-14 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 text-lg font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                                {{ $companyInitial }}
                             </span>
                         @endif
 
                         <div class="min-w-0">
-                            <p class="text-sm font-semibold text-teal-700">{{ $job->company?->name }}</p>
-                            <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                            <p class="text-sm font-semibold text-teal-700 dark:text-teal-400">{{ $job->company?->name }}</p>
+                            <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
                                 {{ $job->title }}
                             </h1>
                         </div>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2 text-xs">
-                        <span class="rounded-md bg-slate-100 px-2.5 py-1 font-medium text-slate-700">
+                        <span class="rounded-md bg-slate-100 px-2.5 py-1 font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                             {{ $job->location }}
                         </span>
-                        <span class="rounded-md bg-slate-100 px-2.5 py-1 font-medium text-slate-700">
+                        <span class="rounded-md bg-slate-100 px-2.5 py-1 font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                             {{ $formatEnum($job->employment_type->value) }}
                         </span>
-                        <span class="rounded-md bg-slate-100 px-2.5 py-1 font-medium text-slate-700">
+                        <span class="rounded-md bg-slate-100 px-2.5 py-1 font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                             {{ $formatEnum($job->work_location_type->value) }}
                         </span>
                         @if ($job->experience_level)
-                            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-medium text-slate-700">
+                            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                                 {{ $formatEnum($job->experience_level->value) }}
                             </span>
                         @endif
                         @if ($salaryLabel)
-                            <span class="rounded-md bg-teal-50 px-2.5 py-1 font-semibold text-teal-800">
+                            <span class="rounded-md bg-teal-50 px-2.5 py-1 font-semibold text-teal-800 dark:bg-teal-950/70 dark:text-teal-300">
                                 {{ $salaryLabel }}
                             </span>
                         @endif
@@ -98,27 +104,27 @@
                 </header>
 
                 <section class="space-y-3">
-                    <h2 class="text-lg font-bold text-slate-900">{{ __('Description') }}</h2>
-                    <div class="whitespace-pre-line text-sm leading-relaxed text-slate-700">{{ $job->description }}</div>
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white">{{ __('Description') }}</h2>
+                    <div class="whitespace-pre-line text-sm leading-relaxed text-slate-700 dark:text-slate-300">{{ $job->description }}</div>
                 </section>
 
-                <section class="space-y-3 border-t border-slate-100 pt-6">
-                    <h2 class="text-lg font-bold text-slate-900">{{ __('Requirements') }}</h2>
-                    <div class="whitespace-pre-line text-sm leading-relaxed text-slate-700">{{ $job->requirements }}</div>
+                <section class="space-y-3 border-t border-slate-100 pt-6 dark:border-slate-800">
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white">{{ __('Requirements') }}</h2>
+                    <div class="whitespace-pre-line text-sm leading-relaxed text-slate-700 dark:text-slate-300">{{ $job->requirements }}</div>
                 </section>
 
                 @if ($job->required_skills)
-                    <section class="space-y-3 border-t border-slate-100 pt-6">
-                        <h2 class="text-lg font-bold text-slate-900">{{ __('Required Skills') }}</h2>
-                        <div class="whitespace-pre-line text-sm leading-relaxed text-slate-700">{{ $job->required_skills }}</div>
+                    <section class="space-y-3 border-t border-slate-100 pt-6 dark:border-slate-800">
+                        <h2 class="text-lg font-bold text-slate-900 dark:text-white">{{ __('Required Skills') }}</h2>
+                        <div class="whitespace-pre-line text-sm leading-relaxed text-slate-700 dark:text-slate-300">{{ $job->required_skills }}</div>
                     </section>
                 @endif
             </article>
 
             <!-- Right Sidebar: Actions, Details, Company -->
             <aside class="space-y-5">
-                <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
-                    <h2 class="text-sm font-bold tracking-wide text-slate-900 uppercase">{{ __('Application') }}</h2>
+                <section class="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                    <h2 class="text-sm font-bold tracking-wide text-slate-900 uppercase dark:text-white">{{ __('Application') }}</h2>
 
                     <div class="space-y-3">
                         @if ($applicationIneligibilityReason === null)
@@ -130,24 +136,24 @@
                                 @csrf
                                 <button
                                     type="submit"
-                                    class="inline-flex h-10 w-full items-center justify-center rounded-lg bg-teal-700 px-4 text-sm font-semibold text-white transition hover:bg-teal-800"
+                                    class="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-teal-700 px-4 text-sm font-semibold text-white transition hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 dark:bg-teal-600 dark:hover:bg-teal-500 dark:focus-visible:ring-offset-slate-900 sm:min-h-10"
                                 >
                                     {{ __('Apply for this job') }}
                                 </button>
                             </form>
                         @elseif ($applicationIneligibilityReason === 'Upload a resume before applying.')
-                            <div class="rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-900">
+                            <div class="rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
                                 <p>{{ $applicationIneligibilityReason }}</p>
                                 <a
                                     href="{{ route('resume.show') }}"
                                     wire:navigate
-                                    class="mt-2 inline-block font-semibold text-teal-800 underline underline-offset-2"
+                                    class="mt-2 inline-block font-semibold text-teal-800 underline underline-offset-2 dark:text-teal-300"
                                 >
                                     {{ __('Upload your resume') }}
                                 </a>
                             </div>
                         @else
-                            <div class="rounded-lg border border-slate-200 bg-slate-50 p-3.5 text-sm font-medium text-slate-700">
+                            <div class="rounded-lg border border-slate-200 bg-slate-50 p-3.5 text-sm font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
                                 {{ $applicationIneligibilityReason }}
                             </div>
                         @endif
@@ -157,7 +163,7 @@
                                 <a
                                     href="{{ route('saved-jobs.index') }}"
                                     wire:navigate
-                                    class="inline-flex h-10 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                                    class="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 sm:min-h-10"
                                 >
                                     {{ __('View saved jobs') }}
                                 </a>
@@ -167,7 +173,7 @@
                                     <input type="hidden" name="job_id" value="{{ $job->id }}">
                                     <button
                                         type="submit"
-                                        class="inline-flex h-10 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-teal-600 hover:text-teal-800"
+                                        class="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-teal-600 hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-400 dark:hover:text-teal-300 sm:min-h-10"
                                     >
                                         {{ __('Save for later') }}
                                     </button>
@@ -176,52 +182,52 @@
                         @endif
                     </div>
 
-                    <dl class="space-y-3 border-t border-slate-100 pt-4 text-sm">
+                    <dl class="space-y-3 border-t border-slate-100 pt-4 text-sm dark:border-slate-800">
                         <div class="flex items-center justify-between gap-4">
-                            <dt class="text-slate-500">{{ __('Category') }}</dt>
-                            <dd class="font-medium text-slate-900">{{ $job->category?->name ?? __('Not specified') }}</dd>
+                            <dt class="text-slate-500 dark:text-slate-400">{{ __('Category') }}</dt>
+                            <dd class="font-medium text-slate-900 dark:text-slate-100">{{ $job->category?->name ?? __('Not specified') }}</dd>
                         </div>
 
                         @if ($salaryLabel)
                             <div class="flex items-center justify-between gap-4">
-                                <dt class="text-slate-500">{{ __('Salary range') }}</dt>
-                                <dd class="font-medium text-slate-900">{{ $salaryLabel }}</dd>
+                                <dt class="text-slate-500 dark:text-slate-400">{{ __('Salary range') }}</dt>
+                                <dd class="font-medium text-slate-900 dark:text-slate-100">{{ $salaryLabel }}</dd>
                             </div>
                         @endif
 
                         @if ($job->experience_level)
                             <div class="flex items-center justify-between gap-4">
-                                <dt class="text-slate-500">{{ __('Experience') }}</dt>
-                                <dd class="font-medium text-slate-900">{{ $formatEnum($job->experience_level->value) }}</dd>
+                                <dt class="text-slate-500 dark:text-slate-400">{{ __('Experience') }}</dt>
+                                <dd class="font-medium text-slate-900 dark:text-slate-100">{{ $formatEnum($job->experience_level->value) }}</dd>
                             </div>
                         @endif
 
                         @if ($job->application_deadline)
                             <div class="flex items-center justify-between gap-4">
-                                <dt class="text-slate-500">{{ __('Deadline') }}</dt>
-                                <dd class="font-medium text-slate-900">{{ $job->application_deadline->format('M j, Y') }}</dd>
+                                <dt class="text-slate-500 dark:text-slate-400">{{ __('Deadline') }}</dt>
+                                <dd class="font-medium text-slate-900 dark:text-slate-100">{{ $job->application_deadline->format('M j, Y') }}</dd>
                             </div>
                         @endif
 
                         <div class="flex items-center justify-between gap-4">
-                            <dt class="text-slate-500">{{ __('Published') }}</dt>
-                            <dd class="font-medium text-slate-900">{{ $job->created_at?->format('M j, Y') ?? __('Not specified') }}</dd>
+                            <dt class="text-slate-500 dark:text-slate-400">{{ __('Published') }}</dt>
+                            <dd class="font-medium text-slate-900 dark:text-slate-100">{{ $job->created_at?->format('M j, Y') ?? __('Not specified') }}</dd>
                         </div>
                     </dl>
                 </section>
 
-                <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
-                    <h2 class="text-sm font-bold tracking-wide text-slate-900 uppercase">{{ __('About the Company') }}</h2>
+                <section class="space-y-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                    <h2 class="text-sm font-bold tracking-wide text-slate-900 uppercase dark:text-white">{{ __('About the Company') }}</h2>
 
                     <div class="space-y-2 text-sm">
-                        <p class="font-semibold text-slate-900">{{ $job->company?->name ?? __('Not specified') }}</p>
+                        <p class="font-semibold text-slate-900 dark:text-white">{{ $job->company?->name ?? __('Not specified') }}</p>
 
                         @if ($job->company?->location)
-                            <p class="text-xs text-slate-500">{{ $job->company->location }}</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">{{ $job->company->location }}</p>
                         @endif
 
                         @if ($job->company?->description)
-                            <p class="whitespace-pre-line text-slate-600">{{ $job->company->description }}</p>
+                            <p class="whitespace-pre-line text-slate-600 dark:text-slate-300">{{ $job->company->description }}</p>
                         @endif
 
                         @if ($job->company?->website)
@@ -230,7 +236,7 @@
                                     href="{{ $job->company->website }}"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    class="font-medium text-teal-700 underline underline-offset-2 hover:text-teal-800"
+                                    class="font-medium text-teal-700 underline underline-offset-2 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
                                 >
                                     {{ $job->company->website }}
                                 </a>
