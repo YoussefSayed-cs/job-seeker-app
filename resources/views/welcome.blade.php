@@ -1,5 +1,6 @@
 @php
-    $siteName = config('app.name') === 'Laravel' ? 'Shagalni' : config('app.name');
+    $appName = config('app.name');
+    $siteName = in_array($appName, ['Laravel', 'job-seeker-app', ''], true) ? 'Shagalni' : $appName;
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -88,63 +89,59 @@
 
             <div class="portal-container portal-welcome-hero__container">
                 <div class="portal-welcome-hero__content">
-                    <p class="portal-welcome-hero__kicker portal-anim portal-anim--1">Welcome to {{ $siteName }}</p>
+                    <div class="portal-welcome-hero__kicker portal-anim portal-anim--1">
+                        <span class="portal-welcome-hero__kicker-dot" aria-hidden="true"></span>
+                        <span>Welcome to {{ $siteName }}</span>
+                    </div>
                     <h1 id="hero-title" class="portal-anim portal-anim--2">
-                        Your next career move starts here.
+                        Your next career move <span class="portal-welcome-hero__accent">starts here.</span>
                     </h1>
                     <p class="portal-welcome-hero__lead portal-anim portal-anim--3">
                         Welcome to a calmer, clearer recruitment platform. Build your profile once, discover verified roles that match your experience, and follow every application with confidence.
                     </p>
 
-                    <form
-                        method="GET"
-                        action="{{ route('jobs.search') }}"
-                        class="portal-search-form portal-anim portal-anim--4"
-                        role="search"
-                        aria-label="Search jobs"
-                    >
-                        <div class="portal-search-form__field">
-                            <label for="search-title">Job title or keyword</label>
-                            <input
-                                id="search-title"
-                                name="title"
-                                type="text"
-                                placeholder="e.g. Product Designer, Backend Engineer"
-                                autocomplete="off"
-                            >
-                        </div>
-
-                        <div class="portal-search-form__field portal-search-form__field--bordered">
-                            <label for="search-location">Location</label>
-                            <input
-                                id="search-location"
-                                name="location"
-                                type="text"
-                                placeholder="e.g. Cairo, Remote"
-                                autocomplete="off"
-                            >
-                        </div>
-
-                        <div class="portal-search-form__submit">
-                            <button type="submit" class="portal-btn portal-btn--primary portal-btn--lg portal-btn--full">
-                                Search jobs
-                            </button>
-                        </div>
-                    </form>
-
-                    <div class="portal-welcome-hero__actions portal-anim portal-anim--5">
+                    <div class="portal-welcome-hero__actions portal-anim portal-anim--4">
                         @auth
-                            <a class="portal-btn portal-btn--primary" href="{{ auth()->user()?->role === \Shagalni\Shared\Enums\UserRole::CompanyOwner ? route('profile.edit') : route('jobs.search') }}">
-                                {{ auth()->user()?->role === \Shagalni\Shared\Enums\UserRole::CompanyOwner ? 'My profile' : 'Browse all jobs' }}
+                            <a class="portal-btn portal-btn--primary portal-btn--lg" href="{{ auth()->user()?->role === \Shagalni\Shared\Enums\UserRole::CompanyOwner ? route('profile.edit') : route('jobs.search') }}">
+                                <span>{{ auth()->user()?->role === \Shagalni\Shared\Enums\UserRole::CompanyOwner ? 'My profile' : 'Browse all jobs' }}</span>
+                                <svg class="portal-btn__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd" />
+                                </svg>
                             </a>
-                            <a class="portal-btn portal-btn--light" href="{{ route('applications.index') }}">My applications</a>
+                            <a class="portal-btn portal-btn--light portal-btn--lg" href="{{ route('applications.index') }}">My applications</a>
                         @else
                             @if (Route::has('register'))
-                                <a class="portal-btn portal-btn--primary" href="{{ route('register') }}">Create candidate profile</a>
+                                <a class="portal-btn portal-btn--primary portal-btn--lg" href="{{ route('register') }}">
+                                    <span>Create candidate profile</span>
+                                    <svg class="portal-btn__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd" />
+                                    </svg>
+                                </a>
                             @endif
-                            <a class="portal-btn portal-btn--light" href="{{ route('company-owner.register') }}">Register your company</a>
+                            <a class="portal-btn portal-btn--light portal-btn--lg" href="{{ route('company-owner.register') }}">Register your company</a>
                         @endauth
                     </div>
+
+                    <ul class="portal-welcome-hero__highlights portal-anim portal-anim--5" aria-label="Platform highlights">
+                        <li>
+                            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
+                            </svg>
+                            <span>Verified employers</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
+                            </svg>
+                            <span>Live application tracking</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
+                            </svg>
+                            <span>One-click resume &amp; profile</span>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </section>
