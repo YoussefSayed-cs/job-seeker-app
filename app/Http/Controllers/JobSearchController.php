@@ -69,7 +69,6 @@ class JobSearchController extends Controller
         Gate::authorize('viewAny', JobVacancy::class);
 
         $job = JobVacancy::query()
-            ->publiclyVisible()
             ->with([
                 'company:id,owner_id,name,description,industry,location,website,logo,registration_status',
                 'company.owner:id,status',

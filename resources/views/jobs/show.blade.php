@@ -37,10 +37,9 @@
 <x-layouts::app :title="$job->title">
     <div class="space-y-6">
         <a href="{{ route('jobs.search') }}" wire:navigate class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:text-slate-400 dark:hover:text-teal-400">
-                            <p class="text-sm text-slate-600 dark:text-slate-300">{{ $applicationIneligibilityReason }} <a href="{{ route('profile.edit') }}#resume-section" wire:navigate class="font-semibold text-teal-700 underline underline-offset-2 dark:text-teal-400">{{ __('Upload resume') }}</a></p>
+            <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M17 10a.75.75 0 0 1-.75.75H5.56l3.22 3.22a.75.75 0 1 1-1.06 1.06l-4.5-4.5a.75.75 0 0 1 0-1.06l4.5-4.5a.75.75 0 1 1 1.06 1.06l-3.22 3.22h10.69A.75.75 0 0 1 17 10Z" clip-rule="evenodd" /></svg>
+            {{ __('Back to jobs') }}
         </a>
-
-                        @if ($job->experience_level)<div><dt class="text-slate-500 dark:text-slate-400">{{ __('Experience level') }}</dt><dd class="mt-1 font-medium text-slate-900 dark:text-slate-100">{{ $formatEnum($job->experience_level->value) }}</dd></div>@endif
         @if (session('status'))
             <div role="status" class="rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-900 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-200">{{ session('status') }}</div>
         @endif
@@ -122,7 +121,7 @@
                     @elseif ($applicationIneligibilityReason === 'Upload a resume before applying.')
                         <div class="space-y-2">
                             <button type="button" disabled class="inline-flex min-h-11 w-full cursor-not-allowed items-center justify-center rounded-lg bg-slate-200 px-4 text-sm font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400">{{ __('Apply') }}</button>
-                            <p class="text-sm text-slate-600 dark:text-slate-300">{{ __('Upload your resume first') }} <a href="{{ route('profile.edit') }}#resume-section" wire:navigate class="font-semibold text-teal-700 underline underline-offset-2 dark:text-teal-400">{{ __('Upload resume') }}</a></p>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">{{ $applicationIneligibilityReason }} <a href="{{ route('profile.edit') }}#resume-section" wire:navigate class="font-semibold text-teal-700 underline underline-offset-2 dark:text-teal-400">{{ __('Upload your resume first') }}</a></p>
                         </div>
                     @elseif ($applicationIneligibilityReason === 'You already applied for this job.')
                         <button type="button" disabled class="inline-flex min-h-11 w-full cursor-not-allowed items-center justify-center rounded-lg border border-slate-200 bg-slate-100 px-4 text-sm font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">{{ __('Already applied') }}</button>

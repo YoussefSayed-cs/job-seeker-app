@@ -107,13 +107,19 @@
 
         <div class="pointer-events-auto relative z-20 flex shrink-0 items-center justify-end gap-2 border-t border-slate-100 pt-3 dark:border-slate-800 sm:border-t-0 sm:pt-0">
             @if ($isSaved)
-                <form method="POST" action="{{ route('saved-jobs.destroy', $savedId) }}">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" aria-label="{{ __('Remove saved job') }}" title="{{ __('Remove saved job') }}" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-teal-200 bg-teal-50 text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
+                @if ($showRemove)
+                    <span aria-label="{{ __('Saved job') }}" title="{{ __('Saved job') }}" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-teal-200 bg-teal-50 text-teal-700 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
                         <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.75 3A2.75 2.75 0 0 0 4 5.75V21l8-4 8 4V5.75A2.75 2.75 0 0 0 17.25 3h-10.5Z" /></svg>
-                    </button>
-                </form>
+                    </span>
+                @else
+                    <form method="POST" action="{{ route('saved-jobs.destroy', $savedId) }}">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" aria-label="{{ __('Remove saved job') }}" title="{{ __('Remove saved job') }}" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-teal-200 bg-teal-50 text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
+                            <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.75 3A2.75 2.75 0 0 0 4 5.75V21l8-4 8 4V5.75A2.75 2.75 0 0 0 17.25 3h-10.5Z" /></svg>
+                        </button>
+                    </form>
+                @endif
             @else
                 <form method="POST" action="{{ route('saved-jobs.store') }}">
                     @csrf

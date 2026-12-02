@@ -556,7 +556,7 @@ test('company owner and admin cannot access job details', function () {
         ->assertForbidden();
 });
 
-test('closed archived and expired jobs are hidden from job details', function (array $attributes) {
+test('unavailable jobs show details with the existing eligibility reason', function (array $attributes) {
     $owner = browsingOwner(
         $attributes['company_status'] ?? RegistrationStatus::Approved,
         $attributes['owner_status'] ?? AccountStatus::Active,
@@ -565,38 +565,49 @@ test('closed archived and expired jobs are hidden from job details', function (a
     $job = browsingJob($owner, $attributes['job'] ?? []);
 
     $jobSeeker = User::factory()->create(['role' => UserRole::JobSeeker]);
+    $jobSeeker->resume()->create([
+        'file_path' => 'resumes/'.$jobSeeker->id.'/current.pdf',
+        'original_name' => 'My resume.pdf',
+        'file_size' => 1234,
+        'file_type' => 'pdf',
+    ]);
 
     $this->actingAs($jobSeeker)
         ->get(route('jobs.show', $job))
-        ->assertNotFound();
+        ->assertOk()
+        ->assertSee($attributes['reason'])
+        ->assertSee('disabled', false);
 })->with([
     'closed' => [[
         'job' => ['status' => JobStatus::Closed],
+        'reason' => 'This job is closed.',
     ]],
     'archived' => [[
         'job' => [
             'status' => JobStatus::Archived,
             'archived_at' => now(),
         ],
+        'reason' => 'This job is archived.',
     ]],
     'expired' => [[
         'job' => ['application_deadline' => now()->subDay()->toDateString()],
+        'reason' => 'The application deadline has passed.',
     ]],
     'pending company' => [[
         'company_status' => RegistrationStatus::PendingApproval,
-        'should_be_visible' => false,
+        'reason' => 'This job is not available because its company is not approved.',
     ]],
     'rejected company' => [[
         'company_status' => RegistrationStatus::Rejected,
-        'should_be_visible' => false,
+        'reason' => 'This job is not available because its company is not approved.',
     ]],
     'suspended owner' => [[
         'owner_status' => AccountStatus::Suspended,
-        'should_be_visible' => false,
+        'reason' => 'This job is not available because its owner account is inactive.',
     ]],
     'deactivated owner' => [[
         'owner_status' => AccountStatus::Deactivated,
-        'should_be_visible' => false,
+        'reason' => 'This job is not available because its owner account is inactive.',
     ]],
 ]);
 
@@ -605,10 +616,17 @@ test('reactivating owner restores an eligible job detail', function () {
     $job = browsingJob($owner);
 
     $jobSeeker = User::factory()->create(['role' => UserRole::JobSeeker]);
+    $jobSeeker->resume()->create([
+        'file_path' => 'resumes/'.$jobSeeker->id.'/current.pdf',
+        'original_name' => 'My resume.pdf',
+        'file_size' => 1234,
+        'file_type' => 'pdf',
+    ]);
 
     $this->actingAs($jobSeeker)
         ->get(route('jobs.show', $job))
-        ->assertNotFound();
+        ->assertOk()
+        ->assertSee('This job is not available because its owner account is inactive.');
 
     $owner->forceFill(['status' => AccountStatus::Active])->save();
 
