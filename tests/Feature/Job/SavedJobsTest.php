@@ -296,7 +296,7 @@ test('job seekers can save and remove jobs through the portal pages', function (
     $this->actingAs($jobSeeker)
         ->get(route('jobs.show', $job))
         ->assertOk()
-        ->assertSee('Save for later');
+        ->assertSee('Save job');
 
     $this->post(route('saved-jobs.store'), ['job_id' => $job->id])
         ->assertRedirect(route('saved-jobs.index'));

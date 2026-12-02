@@ -285,7 +285,7 @@ test('job detail displays eligibility and resume link without conflating saved j
         ->get(route('jobs.show', $job))
         ->assertOk()
         ->assertSee('Upload a resume before applying.')
-        ->assertSee(route('resume.show'));
+        ->assertSee(route('profile.edit'));
 
     applicationResume($jobSeeker);
 
