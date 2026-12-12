@@ -146,7 +146,15 @@
                                 </dl>
                             </div>
 
-                            <div class="mt-4 border-t border-slate-200 pt-3 dark:border-slate-700">
+                            <div class="mt-4 flex flex-wrap gap-3 border-t border-slate-200 pt-3 dark:border-slate-700">
+                                <a
+                                    href="{{ route('resume.view') }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition hover:border-sky-600 hover:text-sky-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-sky-400 dark:hover:text-sky-300 dark:focus-visible:ring-offset-slate-900"
+                                >
+                                    {{ $resume->file_type->value === 'pdf' ? __('View resume') : __('Open resume') }}
+                                </a>
                                 <a
                                     href="{{ route('resume.download') }}"
                                     class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition hover:border-sky-600 hover:text-sky-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-sky-400 dark:hover:text-sky-300 dark:focus-visible:ring-offset-slate-900"
@@ -154,6 +162,11 @@
                                     {{ __('Download') }}
                                 </a>
                             </div>
+                            @if ($resume->file_type->value !== 'pdf')
+                                <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                                    {{ __('DOCX files download because browsers cannot display them directly.') }}
+                                </p>
+                            @endif
                         @else
                             <div class="space-y-2">
                                 <p class="text-sm font-semibold text-slate-900 dark:text-white">{{ __('No resume uploaded yet') }}</p>

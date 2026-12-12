@@ -37,11 +37,24 @@
                         </dl>
                     </div>
 
-                    <div class="pt-2">
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <flux:button
+                            :href="route('resume.view')"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            variant="outline"
+                        >
+                            {{ $resume->file_type->value === 'pdf' ? __('View resume') : __('Open resume') }}
+                        </flux:button>
                         <flux:button :href="route('resume.download')" variant="outline">
                             {{ __('Download resume') }}
                         </flux:button>
                     </div>
+                    @if ($resume->file_type->value !== 'pdf')
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            {{ __('DOCX files download because browsers cannot display them directly.') }}
+                        </p>
+                    @endif
                 </section>
             @else
                 <div class="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">

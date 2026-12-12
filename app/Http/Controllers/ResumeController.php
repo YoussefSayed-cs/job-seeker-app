@@ -6,6 +6,7 @@ use App\Http\Requests\StoreResumeRequest;
 use App\Services\ResumeStorageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
@@ -104,6 +105,22 @@ class ResumeController extends Controller
         Gate::authorize('view', $resume);
 
         return redirect()->away($this->storage->signedUrl($this->filePath($resume)));
+    }
+
+    public function view(Request $request): Response
+    {
+        Gate::authorize('viewAny', Resume::class);
+
+        $user = $this->authenticatedUser($request);
+        /** @var Resume $resume */
+        $resume = $user->resume()->firstOrFail();
+        Gate::authorize('view', $resume);
+
+        return $this->storage->serve(
+            $this->filePath($resume),
+            (string) $resume->getAttribute('original_name'),
+            $resume->file_type,
+        );
     }
 
     private function authenticatedUser(Request $request): User

@@ -5,8 +5,15 @@ namespace App\Services;
 use Cloudinary\Api\ApiResponse;
 use Cloudinary\Api\Upload\UploadApi;
 use Cloudinary\Cloudinary;
+use Illuminate\Http\Response;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use RuntimeException;
+use Shagalni\Shared\Enums\ResumeFileType;
+use Symfony\Component\HttpFoundation\HeaderUtils;
+use Throwable;
 
 class ResumeStorageService
 {
@@ -52,6 +59,50 @@ class ResumeStorageService
             'expires_at' => time() + $seconds,
             'resource_type' => 'raw',
             'type' => 'authenticated',
+        ]);
+    }
+
+    public function serve(string $publicId, string $originalName, ResumeFileType $fileType): Response
+    {
+        try {
+            $download = Http::timeout(30)->get($this->signedUrl($publicId));
+        } catch (Throwable) {
+            Log::warning('Unable to retrieve a resume from Cloudinary.');
+
+            return response('We could not load your resume right now. Please try again later.', 502);
+        }
+
+        if ($download->status() === 404) {
+            Log::warning('A resume file was not found in Cloudinary.');
+
+            return response('Your resume file could not be found.', 404);
+        }
+
+        if (! $download->successful()) {
+            Log::warning('Unable to retrieve a resume from Cloudinary.', [
+                'status' => $download->status(),
+            ]);
+
+            return response('We could not load your resume right now. Please try again later.', 502);
+        }
+
+        $isPdf = $fileType === ResumeFileType::Pdf;
+        $contentType = $isPdf
+            ? 'application/pdf'
+            : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+        $fallbackName = preg_replace('/[^A-Za-z0-9._-]/', '_', Str::ascii($originalName)) ?: '';
+        $fallbackName = $fallbackName !== '' ? $fallbackName : ($isPdf ? 'resume.pdf' : 'resume.docx');
+        $disposition = HeaderUtils::makeDisposition(
+            $isPdf ? 'inline' : 'attachment',
+            $originalName,
+            $fallbackName,
+        );
+
+        return response($download->body(), 200, [
+            'Content-Type' => $contentType,
+            'Content-Disposition' => $disposition,
+            'Cache-Control' => 'private, no-store',
+            'X-Content-Type-Options' => 'nosniff',
         ]);
     }
 

@@ -3,6 +3,8 @@
 use App\Services\ResumeStorageService;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Shagalni\Shared\Enums\AccountStatus;
 use Shagalni\Shared\Enums\ResumeFileType;
 use Shagalni\Shared\Enums\UserRole;
@@ -240,6 +242,122 @@ test('download redirects to a signed URL for the authenticated users resume', fu
     ]);
 });
 
+test('an active job seeker can view their PDF resume inline without exposing the Cloudinary URL', function () {
+    $storage = resumeStorageFake();
+    $user = User::factory()->create();
+    $resume = resumeRecord($user);
+    Http::fake([
+        'cloudinary.test/*' => Http::response('%PDF-1.4 test resume', 200),
+    ]);
+
+    $response = $this->actingAs($user)->get(route('resume.view'));
+
+    $response->assertOk()
+        ->assertHeader('Content-Type', 'application/pdf')
+        ->assertSee('%PDF-1.4 test resume', false)
+        ->assertDontSee('cloudinary.test');
+
+    expect($response->headers->get('Content-Disposition'))
+        ->toStartWith('inline;')
+        ->toContain('filename=old.pdf')
+        ->and($storage->signedUrls)->toBe([
+            ['public_id' => $resume->file_path, 'seconds' => 300],
+        ]);
+});
+
+test('DOCX resumes are served as downloads with the Word document content type', function () {
+    resumeStorageFake();
+    $user = User::factory()->create();
+    $resume = resumeRecord($user, [
+        'file_path' => 'resumes/'.$user->id.'/old.docx',
+        'original_name' => 'old.docx',
+        'file_type' => ResumeFileType::Docx,
+    ]);
+    Http::fake([
+        'cloudinary.test/*' => Http::response('docx bytes', 200),
+    ]);
+
+    $response = $this->actingAs($user)->get(route('resume.view'));
+
+    $response->assertOk()
+        ->assertHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+        ->assertSee('docx bytes', false);
+
+    expect($response->headers->get('Content-Disposition'))->toStartWith('attachment;');
+});
+
+test('guests are redirected to login when opening a resume', function () {
+    $this->get(route('resume.view'))->assertRedirect(route('login'));
+});
+
+test('unverified users must verify their email before opening a resume', function () {
+    $user = User::factory()->unverified()->create();
+
+    $this->actingAs($user)
+        ->get(route('resume.view'))
+        ->assertRedirect(route('verification.notice'));
+});
+
+test('a user without a resume gets a 404 when opening one', function () {
+    $this->actingAs(User::factory()->create())
+        ->get(route('resume.view'))
+        ->assertNotFound();
+});
+
+test('a user cannot request another users resume by adding a resume parameter', function () {
+    $storage = resumeStorageFake();
+    $owner = User::factory()->create();
+    $resume = resumeRecord($owner);
+    $otherUser = User::factory()->create();
+
+    $this->actingAs($otherUser)
+        ->get(route('resume.view', [
+            'resume_id' => $resume->id,
+            'user_id' => $owner->id,
+        ]))
+        ->assertNotFound();
+
+    expect($storage->signedUrls)->toBeEmpty();
+});
+
+test('Cloudinary errors are logged and returned as a readable gateway error', function () {
+    resumeStorageFake();
+    Log::spy();
+    $user = User::factory()->create();
+    resumeRecord($user);
+    Http::fake([
+        'cloudinary.test/*' => Http::response('upstream error', 503),
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('resume.view'))
+        ->assertStatus(502)
+        ->assertSee('We could not load your resume right now. Please try again later.');
+
+    Log::shouldHaveReceived('warning')
+        ->once()
+        ->with('Unable to retrieve a resume from Cloudinary.', ['status' => 503]);
+});
+
+test('a missing Cloudinary file is logged and returned as a readable not found response', function () {
+    resumeStorageFake();
+    Log::spy();
+    $user = User::factory()->create();
+    resumeRecord($user);
+    Http::fake([
+        'cloudinary.test/*' => Http::response('not found', 404),
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('resume.view'))
+        ->assertNotFound()
+        ->assertSee('Your resume file could not be found.');
+
+    Log::shouldHaveReceived('warning')
+        ->once()
+        ->with('A resume file was not found in Cloudinary.');
+});
+
 test('the resume page shows only the authenticated users resume', function () {
     $user = User::factory()->create();
     $otherUser = User::factory()->create();
@@ -250,4 +368,45 @@ test('the resume page shows only the authenticated users resume', function () {
         ->assertOk()
         ->assertSee('You have not uploaded a resume yet.')
         ->assertDontSee('private-resume.pdf');
+});
+
+test('the resume page links to the secure viewer in a new tab', function () {
+    $user = User::factory()->create();
+    resumeRecord($user);
+
+    $this->actingAs($user)
+        ->get(route('resume.show'))
+        ->assertOk()
+        ->assertSee(route('resume.view'))
+        ->assertSee('target="_blank"', false)
+        ->assertSee('rel="noopener noreferrer"', false)
+        ->assertSee('View resume');
+});
+
+test('the resume page explains DOCX files download instead of opening inline', function () {
+    $user = User::factory()->create();
+    resumeRecord($user, [
+        'file_path' => 'resumes/'.$user->id.'/old.docx',
+        'original_name' => 'old.docx',
+        'file_type' => ResumeFileType::Docx,
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('resume.show'))
+        ->assertOk()
+        ->assertSee('Open resume')
+        ->assertSee('DOCX files download because browsers cannot display them directly.');
+});
+
+test('profile resume management links to the secure viewer in a new tab', function () {
+    $user = User::factory()->create();
+    resumeRecord($user);
+
+    $this->actingAs($user)
+        ->get(route('profile.edit'))
+        ->assertOk()
+        ->assertSee(route('resume.view'))
+        ->assertSee('target="_blank"', false)
+        ->assertSee('rel="noopener noreferrer"', false)
+        ->assertSee('View resume');
 });

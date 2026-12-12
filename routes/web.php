@@ -52,6 +52,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/resume', [ResumeController::class, 'show'])->name('resume.show');
     Route::post('/resume', [ResumeController::class, 'store'])->name('resume.store');
     Route::get('/resume/download', [ResumeController::class, 'download'])->name('resume.download');
+    Route::get('/resume/view', [ResumeController::class, 'view'])
+        ->middleware('verified')
+        ->name('resume.view');
 
     Route::get('/company-registration/rejected', [RejectedCompanyRegistrationController::class, 'show'])
         ->name('company-registration.rejected.show');
