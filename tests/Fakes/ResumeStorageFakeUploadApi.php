@@ -20,7 +20,7 @@ final class ResumeStorageFakeUploadApi extends UploadApi
 
     public function __construct()
     {
-        parent::__construct('cloudinary://key:secret@example');
+        parent::__construct('cloudinary://:@example');
     }
 
     /** @param array<string, mixed> $options */
