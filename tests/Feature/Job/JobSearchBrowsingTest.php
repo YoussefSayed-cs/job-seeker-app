@@ -1,5 +1,6 @@
 <?php
 
+use App\Services\AccountLifecycleService;
 use Illuminate\Support\Str;
 use Shagalni\Shared\Enums\AccountStatus;
 use Shagalni\Shared\Enums\EmploymentType;
@@ -174,14 +175,38 @@ test('job without deadline remains eligible', function () {
         ->assertJsonCount(1, 'data');
 });
 
-test('pending deletion timestamp does not independently hide a job', function () {
+test('a pending owner deletion hides a job from lists and details until cancellation', function () {
     $owner = browsingOwner();
-    browsingJob($owner);
-    $owner->forceFill(['deletion_requested_at' => now()])->save();
+    $job = browsingJob($owner);
+    $requestedAt = now();
+    $owner->forceFill(['deletion_requested_at' => $requestedAt])->save();
+    $jobSeeker = User::factory()->create(['role' => UserRole::JobSeeker]);
+    $jobSeeker->resume()->create([
+        'file_path' => 'resumes/'.$jobSeeker->id.'/current.pdf',
+        'original_name' => 'My resume.pdf',
+        'file_size' => 1234,
+        'file_type' => 'pdf',
+    ]);
 
-    $this->actingAs(User::factory()->create(['role' => UserRole::JobSeeker]))
+    $this->actingAs($jobSeeker)
+        ->getJson(route('jobs.search'))
+        ->assertJsonCount(0, 'data');
+
+    $this->actingAs($jobSeeker)
+        ->get(route('jobs.show', $job))
+        ->assertOk()
+        ->assertSee('This job is not available because its owner requested account deletion.');
+
+    app(AccountLifecycleService::class)->cancelDeletion($owner, $requestedAt->getTimestamp());
+
+    $this->actingAs($jobSeeker)
         ->getJson(route('jobs.search'))
         ->assertJsonCount(1, 'data');
+
+    $this->actingAs($jobSeeker)
+        ->get(route('jobs.show', $job))
+        ->assertOk()
+        ->assertDontSee('This job is not available because its owner requested account deletion.');
 });
 
 test('company approval status changes affect listing visibility', function () {

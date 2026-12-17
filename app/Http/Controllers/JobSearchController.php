@@ -71,7 +71,7 @@ class JobSearchController extends Controller
         $job = JobVacancy::query()
             ->with([
                 'company:id,owner_id,name,description,industry,location,website,logo,registration_status',
-                'company.owner:id,status',
+                'company.owner:id,status,deletion_requested_at',
                 'category:id,name',
             ])
             ->findOrFail($job->id);

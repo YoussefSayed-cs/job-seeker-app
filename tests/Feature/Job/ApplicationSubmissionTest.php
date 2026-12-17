@@ -1,5 +1,6 @@
 <?php
 
+use App\Services\AccountLifecycleService;
 use App\Services\ResumeStorageService;
 use Illuminate\Support\Facades\Event;
 use Shagalni\Shared\Enums\AccountStatus;
@@ -185,6 +186,31 @@ test('submission rejects unavailable jobs and inactive companies or owners', fun
     }
 
     expect(Application::query()->count())->toBe(0);
+});
+
+test('a pending owner deletion blocks applications until the request is cancelled', function () {
+    applicationStorage();
+    $jobSeeker = User::factory()->create(['role' => UserRole::JobSeeker]);
+    applicationResume($jobSeeker);
+    $owner = applicationOwner();
+    $job = applicationJob($owner);
+    $requestedAt = now();
+    $owner->forceFill(['deletion_requested_at' => $requestedAt])->save();
+
+    $this->actingAs($jobSeeker)
+        ->from(route('jobs.show', $job))
+        ->post(route('jobs.apply', $job))
+        ->assertRedirect(route('jobs.show', $job))
+        ->assertSessionHasErrors([
+            'application' => 'This job is not available because its owner requested account deletion.',
+        ]);
+
+    app(AccountLifecycleService::class)->cancelDeletion($owner, $requestedAt->getTimestamp());
+
+    $this->actingAs($jobSeeker)
+        ->post(route('jobs.apply', $job))
+        ->assertRedirect(route('jobs.show', $job))
+        ->assertSessionHas('status', 'Application submitted successfully.');
 });
 
 test('active applications block reapplication but withdrawn applications do not', function () {

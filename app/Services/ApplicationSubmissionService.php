@@ -163,6 +163,10 @@ class ApplicationSubmissionService
             return 'This job is not available because its owner account is inactive.';
         }
 
+        if ($company->owner->deletion_requested_at !== null) {
+            return 'This job is not available because its owner requested account deletion.';
+        }
+
         if (! $job->isAcceptingApplications()) {
             return 'This job is not accepting applications.';
         }
