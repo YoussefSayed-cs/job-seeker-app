@@ -175,6 +175,40 @@ test('job without deadline remains eligible', function () {
         ->assertJsonCount(1, 'data');
 });
 
+test('title and location searches treat SQL wildcard characters as literals', function () {
+    $owner = browsingOwner();
+    browsingJob($owner, ['title' => '100% Analyst', 'location' => 'Cairo_1']);
+    browsingJob($owner, ['title' => '1000 Analyst', 'location' => 'CairoX1']);
+    browsingJob($owner, ['title' => 'Dev_Engineer', 'location' => 'Giza']);
+    browsingJob($owner, ['title' => 'Plan!Ahead', 'location' => 'Alexandria']);
+
+    $jobSeeker = User::factory()->create(['role' => UserRole::JobSeeker]);
+
+    $this->actingAs($jobSeeker)
+        ->getJson(route('jobs.search', ['title' => '%']))
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.title', '100% Analyst');
+
+    $this->actingAs($jobSeeker)
+        ->getJson(route('jobs.search', ['title' => '_']))
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.title', 'Dev_Engineer');
+
+    $this->actingAs($jobSeeker)
+        ->getJson(route('jobs.search', ['title' => '!']))
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.title', 'Plan!Ahead');
+
+    $this->actingAs($jobSeeker)
+        ->getJson(route('jobs.search', ['location' => '%']))
+        ->assertJsonCount(0, 'data');
+
+    $this->actingAs($jobSeeker)
+        ->getJson(route('jobs.search', ['location' => '_']))
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.location', 'Cairo_1');
+});
+
 test('a pending owner deletion hides a job from lists and details until cancellation', function () {
     $owner = browsingOwner();
     $job = browsingJob($owner);

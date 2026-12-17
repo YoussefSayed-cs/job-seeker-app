@@ -4362,7 +4362,7 @@
             "dist": {
                 "type": "path",
                 "url": "../shagalni-shared",
-                "reference": "8287b35ab280e5f7360e3e2b666b893b22b13ff2"
+                "reference": "b1574a86cbf8f49b758b726a94bb055f32bb669d"
             },
             "require": {
                 "laravel/framework": "^13.17",

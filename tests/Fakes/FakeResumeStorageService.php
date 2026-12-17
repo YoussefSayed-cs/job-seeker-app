@@ -23,6 +23,8 @@ final class FakeResumeStorageService extends ResumeStorageService
 
     public ?Throwable $copyFailure = null;
 
+    public ?Throwable $deleteFailure = null;
+
     public ?Closure $afterCopy = null;
 
     public function upload(UploadedFile $file, string $folder, string $name): string
@@ -58,5 +60,9 @@ final class FakeResumeStorageService extends ResumeStorageService
     public function delete(string $publicId): void
     {
         $this->deleted[] = $publicId;
+
+        if ($this->deleteFailure !== null) {
+            throw $this->deleteFailure;
+        }
     }
 }

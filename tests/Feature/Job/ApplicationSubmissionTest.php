@@ -3,6 +3,7 @@
 use App\Services\AccountLifecycleService;
 use App\Services\ResumeStorageService;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Queue;
 use Shagalni\Shared\Enums\AccountStatus;
 use Shagalni\Shared\Enums\ApplicationStatus;
 use Shagalni\Shared\Enums\EmploymentType;
@@ -11,6 +12,10 @@ use Shagalni\Shared\Enums\RegistrationStatus;
 use Shagalni\Shared\Enums\UserRole;
 use Shagalni\Shared\Enums\WorkLocationType;
 use Shagalni\Shared\Events\ApplicationSubmitted;
+use Shagalni\Shared\Events\ApplicationWithdrawn;
+use Shagalni\Shared\Jobs\ProcessResumeAnalysis;
+use Shagalni\Shared\Listeners\NotifyCompanyOwnerOfWithdrawal;
+use Shagalni\Shared\Models\AiAnalysis;
 use Shagalni\Shared\Models\Application;
 use Shagalni\Shared\Models\ApplicationStatusHistory;
 use Shagalni\Shared\Models\Company;
@@ -139,6 +144,46 @@ test('a job seeker submission creates the application snapshot and initial histo
         ]]);
 
     Event::assertDispatched(ApplicationSubmitted::class, fn (ApplicationSubmitted $event): bool => $event->application->is($application));
+});
+
+test('owner notification failure does not prevent saving the application or queuing AI analysis', function () {
+    Queue::fake();
+    $jobSeeker = User::factory()->create(['role' => UserRole::JobSeeker]);
+    $job = applicationJob(applicationOwner());
+    $application = existingApplication($jobSeeker, $job, ApplicationStatus::Pending);
+    $owner = Mockery::mock(User::class)->makePartial();
+    $owner->shouldReceive('notify')->once()->andThrow(new RuntimeException('mail transport unavailable'));
+    $company = $application->company;
+    $company->setRelation('owner', $owner);
+    $application->setRelation('company', $company);
+
+    event(new ApplicationSubmitted($application));
+
+    expect(Application::find($application->id))->not->toBeNull()
+        ->and(AiAnalysis::where('application_id', $application->id)->exists())->toBeTrue();
+    Queue::assertPushed(ProcessResumeAnalysis::class);
+});
+
+test('owner withdrawal notification failure is contained', function () {
+    $jobSeeker = User::factory()->create(['role' => UserRole::JobSeeker]);
+    $application = existingApplication($jobSeeker, applicationJob(applicationOwner()), ApplicationStatus::Pending);
+    $owner = Mockery::mock(User::class)->makePartial();
+    $owner->shouldReceive('notify')->once()->andThrow(new RuntimeException('mail transport unavailable'));
+    $company = $application->company;
+    $company->setRelation('owner', $owner);
+    $application->setRelation('company', $company);
+    $history = new ApplicationStatusHistory;
+    $history->forceFill([
+        'application_id' => $application->id,
+        'from_status' => ApplicationStatus::Pending,
+        'to_status' => ApplicationStatus::Withdrawn,
+    ]);
+    $history->setRelation('application', $application);
+
+    expect($history->application->company->owner)->toBe($owner);
+
+    expect(fn () => app(NotifyCompanyOwnerOfWithdrawal::class)->handle(new ApplicationWithdrawn($history)))
+        ->not->toThrow(Throwable::class);
 });
 
 test('submission requires a resume and a verified email', function () {

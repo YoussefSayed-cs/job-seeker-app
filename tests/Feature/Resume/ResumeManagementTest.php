@@ -95,6 +95,23 @@ test('upload replaces the current resume and deletes only the old asset after sa
         ->and($storage->deleted)->toBe(['resumes/'.$user->id.'/old.pdf']);
 });
 
+test('upload succeeds when deleting the old Cloudinary resume fails', function () {
+    $storage = resumeStorageFake();
+    $storage->deleteFailure = new RuntimeException('cleanup failed');
+    $user = User::factory()->create();
+    $existing = resumeRecord($user);
+
+    $this->actingAs($user)
+        ->from(route('resume.show'))
+        ->post(route('resume.store'), ['file' => resumePdf('updated-resume.pdf')])
+        ->assertRedirect(route('resume.show'))
+        ->assertSessionHas('status', 'Resume uploaded successfully.');
+
+    expect($existing->fresh()->original_name)->toBe('updated-resume.pdf')
+        ->and($storage->uploads)->toHaveCount(1)
+        ->and($storage->deleted)->toBe(['resumes/'.$user->id.'/old.pdf']);
+});
+
 test('resume files larger than 5 MB are rejected', function () {
     $storage = resumeStorageFake();
     $user = User::factory()->create();

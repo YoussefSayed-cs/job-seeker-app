@@ -86,7 +86,11 @@ class ResumeController extends Controller
             $oldFilePath = $this->filePath($existing);
 
             if ($oldFilePath !== $newFilePath) {
-                $this->storage->delete($oldFilePath);
+                try {
+                    $this->storage->delete($oldFilePath);
+                } catch (Throwable $exception) {
+                    report($exception);
+                }
             }
         }
 
