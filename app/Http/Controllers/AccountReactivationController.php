@@ -6,6 +6,7 @@ use App\Http\Requests\RequestReactivationLinkRequest;
 use App\Services\AccountLifecycleService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -35,7 +36,12 @@ class AccountReactivationController extends Controller
             }
 
             if ($token !== null) {
-                $user->notify(new AccountReactivationRequested($token));
+                $url = URL::temporarySignedRoute(
+                    'account-reactivation.confirm',
+                    now()->addHours(AccountLifecycleService::REACTIVATION_LINK_HOURS),
+                    ['user' => $user->getRouteKey(), 'token' => $token],
+                );
+                $user->notify(new AccountReactivationRequested($url));
             }
         }
 

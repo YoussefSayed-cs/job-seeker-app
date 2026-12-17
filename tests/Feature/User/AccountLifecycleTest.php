@@ -62,6 +62,9 @@ test('account deletion records a request and queues a secure cancellation link',
     $this->assertGuest();
 
     Notification::assertSentTo($user, AccountDeletionRequested::class, function (AccountDeletionRequested $notification) use ($user): bool {
+        expect(parse_url($notification->url, PHP_URL_HOST))
+            ->toBe(parse_url(config('app.url'), PHP_URL_HOST));
+
         return URL::hasValidSignature(
             Request::create($notification->toMail($user)->actionUrl)
         );
@@ -70,7 +73,11 @@ test('account deletion records a request and queues a secure cancellation link',
 
 test('a user can cancel a deletion request through its signed email link', function () {
     $user = User::factory()->create(['deletion_requested_at' => now()]);
-    $url = (new AccountDeletionRequested)->toMail($user)->actionUrl;
+    $url = URL::temporarySignedRoute(
+        'account-deletion.cancel',
+        $user->deletion_requested_at->copy()->addDays(AccountLifecycleService::DELETION_GRACE_DAYS),
+        ['user' => $user->getRouteKey(), 'requested' => $user->deletion_requested_at->getTimestamp()],
+    );
 
     $this->get($url)
         ->assertRedirect(route('login'))
@@ -114,6 +121,9 @@ test('a deactivated job seeker can request and consume a single-use reactivation
     $url = null;
     Notification::assertSentTo($user, AccountReactivationRequested::class, function (AccountReactivationRequested $notification) use ($user, &$url): bool {
         $url = $notification->toMail($user)->actionUrl;
+
+        expect(parse_url($url, PHP_URL_HOST))
+            ->toBe(parse_url(config('app.url'), PHP_URL_HOST));
 
         return true;
     });
